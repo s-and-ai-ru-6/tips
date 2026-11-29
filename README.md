@@ -841,6 +841,28 @@ git log @{u}..
 git cherry -v
 ```
 
+<details>
+<summary>Which command answers which question (with a test)</summary>
+
+The three commands answer different questions:
+
+* `git log --branches --not --remotes`: commits on any local branch that no remote-tracking branch has. This includes branches that were never pushed.
+* `git log @{u}..`: commits on the current branch that its upstream does not have. It fails with `no upstream configured` on a branch without an upstream.
+* `git cherry -v`: compares the current branch with its upstream, one commit per line with its subject. `+` means the change is not upstream yet.
+
+Example: `main` is pushed up to C and then has a local commit D. `topic` has a commit E and was never pushed.
+
+```text
+                                       before git push      after git push (main)
+git log --branches --not --remotes     D, E                 E
+git log @{u}..        (on main)        D                    (nothing)
+git cherry -v         (on main)        + D                  (nothing)
+```
+
+These results are checked by `python3 tests/guides/list_unpushed_commits.py`. It builds the example in a temporary repository with a local bare remote and exits non-zero if any result differs.
+
+</details>
+
 ### Add everything, but whitespace changes
 ```sh
 git diff --ignore-all-space | git apply --cached
