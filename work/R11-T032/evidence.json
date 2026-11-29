@@ -1,0 +1,245 @@
+{
+  "task": "R11-T032",
+  "guide": "Forcefully remove untracked directory",
+  "command": "python3 work/R11-T032/check.py",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7",
+    "os": "Darwin"
+  },
+  "fixture": "main: A(notes.txt=alpha) - B(append beta) - C(todo.txt=one); topic at B; staged edit to notes.txt; untracked scratch.txt and build/out.txt; ignored debug.log",
+  "commands": [
+    "git init -q -b main repo",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git add notes.txt",
+    "git symbolic-ref HEAD",
+    "git rev-parse main",
+    "git rev-parse main~1",
+    "git rev-parse topic",
+    "git rev-list --count main",
+    "git write-tree",
+    "git diff --cached --name-only",
+    "git status --porcelain",
+    "git clean -d",
+    "git clean -n -d",
+    "git clean -f -d",
+    "git symbolic-ref HEAD",
+    "git rev-parse main",
+    "git rev-parse main~1",
+    "git rev-parse topic",
+    "git rev-list --count main",
+    "git write-tree",
+    "git diff --cached --name-only",
+    "git status --porcelain",
+    "git init -q -b main repo-no-d",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git add notes.txt",
+    "git clean -f",
+    "git init -q -b main repo-with-x",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git add notes.txt",
+    "git clean -f -d -x",
+    "git init -q -b main repo-nested",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git add notes.txt",
+    "git init -q -b main vendor",
+    "git clean -f -d",
+    "git clean -f -f -d",
+    "git --version"
+  ],
+  "checks": [
+    {
+      "check": "fixture: main has 3 commits and topic is at B (main~1)",
+      "expected": [
+        "3",
+        "0d84c4f66f36dbab41aa4686ec3b83a581234a8d"
+      ],
+      "actual": [
+        "3",
+        "0d84c4f66f36dbab41aa4686ec3b83a581234a8d"
+      ],
+      "passed": true
+    },
+    {
+      "check": "status before shows the staged edit and two untracked entries",
+      "expected": [
+        "M  notes.txt",
+        "?? build/",
+        "?? scratch.txt"
+      ],
+      "actual": [
+        "M  notes.txt",
+        "?? build/",
+        "?? scratch.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "clean without -f is refused (clean.requireForce)",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "refused clean deleted nothing",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "dry run (-n -d) lists exactly the untracked paths",
+      "expected": [
+        "Would remove build/",
+        "Would remove scratch.txt"
+      ],
+      "actual": [
+        "Would remove build/",
+        "Would remove scratch.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "clean -f -d removes what the dry run listed",
+      "expected": [
+        "Removing build/",
+        "Removing scratch.txt"
+      ],
+      "actual": [
+        "Removing build/",
+        "Removing scratch.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "HEAD still points at refs/heads/main",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "check": "main still points at commit C",
+      "expected": "cf5a0bbb51c090068dd3dc5f5d4231b48eb0722d",
+      "actual": "cf5a0bbb51c090068dd3dc5f5d4231b48eb0722d",
+      "passed": true
+    },
+    {
+      "check": "topic still points at commit B",
+      "expected": "0d84c4f66f36dbab41aa4686ec3b83a581234a8d",
+      "actual": "0d84c4f66f36dbab41aa4686ec3b83a581234a8d",
+      "passed": true
+    },
+    {
+      "check": "no commits created or removed (still 3)",
+      "expected": "3",
+      "actual": "3",
+      "passed": true
+    },
+    {
+      "check": "index tree unchanged",
+      "expected": "d6da49f066048110cc6211123db4e2d1fe72feb1",
+      "actual": "d6da49f066048110cc6211123db4e2d1fe72feb1",
+      "passed": true
+    },
+    {
+      "check": "staged edit still staged",
+      "expected": [
+        "notes.txt"
+      ],
+      "actual": [
+        "notes.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "only tracked and ignored files remain on disk",
+      "expected": [
+        "debug.log",
+        "notes.txt",
+        "todo.txt"
+      ],
+      "actual": [
+        "debug.log",
+        "notes.txt",
+        "todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "working-tree notes.txt keeps its staged content",
+      "expected": "alpha\nbeta\ngamma\n",
+      "actual": "alpha\nbeta\ngamma\n",
+      "passed": true
+    },
+    {
+      "check": "status after shows only the staged edit",
+      "expected": [
+        "M  notes.txt"
+      ],
+      "actual": [
+        "M  notes.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "without -d the untracked directory survives",
+      "expected": [
+        "build/out.txt",
+        "debug.log",
+        "notes.txt",
+        "todo.txt"
+      ],
+      "actual": [
+        "build/out.txt",
+        "debug.log",
+        "notes.txt",
+        "todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "with -x the ignored file is removed as well",
+      "expected": [
+        "notes.txt",
+        "todo.txt"
+      ],
+      "actual": [
+        "notes.txt",
+        "todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "clean -f -d keeps an untracked nested repository",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "clean -f -f -d removes it",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
