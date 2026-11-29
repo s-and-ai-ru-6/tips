@@ -1,0 +1,238 @@
+{
+  "task": "R11-T029",
+  "guide": "Show all tracked files",
+  "command": "python3 work/R11-T029/check.py",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7",
+    "os": "Darwin"
+  },
+  "fixture": "main: A(notes.txt=alpha) - B(append beta) - C(todo.txt=one); topic at B; plus an empty repository and a plain directory that is not a repository",
+  "commands": [
+    "git ls-files -t",
+    "git init -q -b main empty",
+    "git ls-files -t",
+    "git add a.txt",
+    "git rev-parse --verify -q HEAD",
+    "git ls-files -t",
+    "git init -q -b main repo",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git ls-files -t",
+    "git ls-files -t",
+    "git ls-files -t -o",
+    "git add new.txt",
+    "git ls-files -t",
+    "git rm -q --cached todo.txt",
+    "git ls-files -t",
+    "git reset -q --hard",
+    "git switch -q topic",
+    "git ls-files -t",
+    "git switch -q main",
+    "git add docs/guide.txt",
+    "git ls-files -t",
+    "git update-index --skip-worktree todo.txt",
+    "git ls-files -t",
+    "git init -q -b main repo-conflict",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git switch -q topic",
+    "git commit -q -am topic edit",
+    "git switch -q main",
+    "git commit -q -am main edit",
+    "git merge -q topic",
+    "git ls-files -t",
+    "git --version"
+  ],
+  "checks": [
+    {
+      "check": "outside a repository it fails with 'not a git repository'",
+      "expected": [
+        128,
+        true
+      ],
+      "actual": [
+        128,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "check": "fresh repository with nothing staged lists nothing",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "check": "a staged file is listed while HEAD has no commit yet",
+      "expected": [
+        [
+          "H a.txt"
+        ],
+        true
+      ],
+      "actual": [
+        [
+          "H a.txt"
+        ],
+        true
+      ],
+      "passed": true
+    },
+    {
+      "check": "on main (commit C) both tracked files are listed",
+      "expected": [
+        "H notes.txt",
+        "H todo.txt"
+      ],
+      "actual": [
+        "H notes.txt",
+        "H todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "an untracked file is not listed",
+      "expected": [
+        "H notes.txt",
+        "H todo.txt"
+      ],
+      "actual": [
+        "H notes.txt",
+        "H todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "with -o the untracked file appears tagged '?'",
+      "expected": [
+        "? new.txt"
+      ],
+      "actual": [
+        "? new.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "after git add (no commit) the file is listed",
+      "expected": [
+        "H new.txt",
+        "H notes.txt",
+        "H todo.txt"
+      ],
+      "actual": [
+        "H new.txt",
+        "H notes.txt",
+        "H todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "git rm --cached hides todo.txt although it is still on disk",
+      "expected": [
+        [
+          "H new.txt",
+          "H notes.txt"
+        ],
+        true
+      ],
+      "actual": [
+        [
+          "H new.txt",
+          "H notes.txt"
+        ],
+        true
+      ],
+      "passed": true
+    },
+    {
+      "check": "on topic (commit B) only notes.txt is listed",
+      "expected": [
+        "H notes.txt"
+      ],
+      "actual": [
+        "H notes.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "run from docs/ it lists only docs/ entries, relative to docs/",
+      "expected": [
+        "H guide.txt"
+      ],
+      "actual": [
+        "H guide.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "a skip-worktree file is tagged S",
+      "expected": [
+        "H docs/guide.txt",
+        "H notes.txt",
+        "S todo.txt"
+      ],
+      "actual": [
+        "H docs/guide.txt",
+        "H notes.txt",
+        "S todo.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "the minimal setup snippet prints 'H notes.txt'",
+      "expected": [
+        0,
+        "H notes.txt"
+      ],
+      "actual": [
+        0,
+        "H notes.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "during a merge conflict notes.txt is listed as M once per stage",
+      "expected": [
+        true,
+        [
+          "M notes.txt",
+          "M notes.txt",
+          "M notes.txt",
+          "H todo.txt"
+        ]
+      ],
+      "actual": [
+        true,
+        [
+          "M notes.txt",
+          "M notes.txt",
+          "M notes.txt",
+          "H todo.txt"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "the isolated global config was never created",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "check": "the user's real global Git config files are unchanged",
+      "expected": "unchanged",
+      "actual": "unchanged",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
