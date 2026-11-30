@@ -15,7 +15,9 @@
 {
     "title": <your_tip_title>,
     "tip": <your_tip>,
-    "alternatives": [Optional list of alternatives]
+    "alternatives": [Optional list of alternatives],
+    "detailsTitle": <Optional heading for the collapsible details block>,
+    "details": [Optional list of Markdown lines shown in a collapsible block below the tip]
 }
 ```
 
