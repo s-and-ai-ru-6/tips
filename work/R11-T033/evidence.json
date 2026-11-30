@@ -1,0 +1,254 @@
+{
+  "task": "R11-T033",
+  "guide": "Find out branches containing commit-hash",
+  "command": "python3 work/R11-T033/check.py",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7",
+    "os": "Darwin"
+  },
+  "fixture": "main: A(notes.txt=alpha) - B(append beta) - C(todo.txt=one); topic at B; bare origin (file://) holding main; D(feature.txt=feature) committed on topic only; topic upstream set to origin/main",
+  "commands": [
+    "git init -q -b main repo",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git init -q --bare -b main <tmp>/repo-origin.git",
+    "git remote add origin file://<tmp>/repo-origin.git",
+    "git push -q -u origin main",
+    "git switch -q topic",
+    "git add feature.txt",
+    "git commit -q -m D: add feature.txt",
+    "git branch -q --set-upstream-to=origin/main",
+    "git switch -q main",
+    "git rev-parse main",
+    "git rev-parse topic",
+    "git rev-parse topic^{tree}",
+    "git branch --contains ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git branch -a --contains ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git tag --contains ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git branch -a --contains cf5a0bbb51c090068dd3dc5f5d4231b48eb0722d",
+    "git config --get branch.topic.merge",
+    "git reflog show --format=%H refs/heads/topic",
+    "git branch -D topic",
+    "git branch -a --contains ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git log -g --format=%H %s HEAD",
+    "git rev-parse HEAD@{1}",
+    "git branch topic ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git rev-parse topic",
+    "git rev-parse topic^{tree}",
+    "git show topic:feature.txt",
+    "git switch -q topic",
+    "git status --porcelain",
+    "git switch -q main",
+    "git branch --contains ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git config --get branch.topic.merge",
+    "git reflog show --format=%H refs/heads/topic",
+    "git init -q -b main repo-pruned",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git init -q --bare -b main <tmp>/repo-pruned-origin.git",
+    "git remote add origin file://<tmp>/repo-pruned-origin.git",
+    "git push -q -u origin main",
+    "git switch -q topic",
+    "git add feature.txt",
+    "git commit -q -m D: add feature.txt",
+    "git branch -q --set-upstream-to=origin/main",
+    "git switch -q main",
+    "git rev-parse topic",
+    "git branch -D topic",
+    "git reflog expire --expire=now --expire-unreachable=now --all",
+    "git gc -q --prune=now",
+    "git cat-file -e ee1d41b955eae5d5924359e230f9e4e50b8276ae^{commit}",
+    "git init -q -b main repo-tagged",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git init -q --bare -b main <tmp>/repo-tagged-origin.git",
+    "git remote add origin file://<tmp>/repo-tagged-origin.git",
+    "git push -q -u origin main",
+    "git switch -q topic",
+    "git add feature.txt",
+    "git commit -q -m D: add feature.txt",
+    "git branch -q --set-upstream-to=origin/main",
+    "git switch -q main",
+    "git rev-parse topic",
+    "git tag keep ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git branch -D topic",
+    "git branch -a --contains ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git tag --contains ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+    "git rev-list --all",
+    "git --version"
+  ],
+  "checks": [
+    {
+      "check": "branch --contains D lists only topic",
+      "expected": [
+        "topic"
+      ],
+      "actual": [
+        "topic"
+      ],
+      "passed": true
+    },
+    {
+      "check": "branch -a --contains D: no remote-tracking branch has D either",
+      "expected": [
+        "topic"
+      ],
+      "actual": [
+        "topic"
+      ],
+      "passed": true
+    },
+    {
+      "check": "tag --contains D: no tag holds D",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "check": "branch -a --contains C: main and origin/main both hold C",
+      "expected": [
+        "main",
+        "remotes/origin/main"
+      ],
+      "actual": [
+        "main",
+        "remotes/origin/main"
+      ],
+      "passed": true
+    },
+    {
+      "check": "topic has an upstream before the mistake",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "check": "topic's own reflog has 2 entries (created, commit D)",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "check": "branch -D prints the abbreviated hash of D",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "after deletion no branch contains D",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "check": "HEAD reflog still records commit D",
+      "expected": "ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+      "actual": "ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+      "passed": true
+    },
+    {
+      "check": "in this scenario D is HEAD@{1} (switching back to main came after it)",
+      "expected": "ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+      "actual": "ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+      "passed": true
+    },
+    {
+      "check": "recovered topic points at D",
+      "expected": "ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+      "actual": "ee1d41b955eae5d5924359e230f9e4e50b8276ae",
+      "passed": true
+    },
+    {
+      "check": "recovered tree matches the saved tree hash",
+      "expected": "e46f289fcb287ce9ff1ce8ce15af9d1fc8a75a50",
+      "actual": "e46f289fcb287ce9ff1ce8ce15af9d1fc8a75a50",
+      "passed": true
+    },
+    {
+      "check": "feature.txt content is back",
+      "expected": "feature\n",
+      "actual": "feature\n",
+      "passed": true
+    },
+    {
+      "check": "after switching to the recovered topic, the working tree is D's files and clean",
+      "expected": [
+        "alpha\nbeta\n",
+        "feature\n",
+        false,
+        []
+      ],
+      "actual": [
+        "alpha\nbeta\n",
+        "feature\n",
+        false,
+        []
+      ],
+      "passed": true
+    },
+    {
+      "check": "branch --contains D lists topic again",
+      "expected": [
+        "topic"
+      ],
+      "actual": [
+        "topic"
+      ],
+      "passed": true
+    },
+    {
+      "check": "upstream setting is gone (branch.topic.merge unset)",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "check": "topic's old reflog is gone (only the re-creation entry)",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "check": "after reflog expiry + gc the commit object no longer exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "with a tag on D, branch -a --contains D is empty but tag --contains lists it",
+      "expected": [
+        [],
+        [
+          "keep"
+        ]
+      ],
+      "actual": [
+        [],
+        [
+          "keep"
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "and D is still reachable from all refs",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
