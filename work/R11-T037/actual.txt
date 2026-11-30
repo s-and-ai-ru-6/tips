@@ -1,0 +1,177 @@
+$ (cd <TMP>/repo && git init -b main)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/repo/.git/
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --local user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --local user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m A)
+exit code: 0
+stdout:
+[main (root-commit) 45dfcff] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+45dfcffeab796a0d975431982b5feb41f6df47cc
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m B)
+exit code: 0
+stdout:
+[main 84085b8] B
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+84085b899b816725eac073f0a9b0e6839324e0e2
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git branch topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git add -- todo.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m C)
+exit code: 0
+stdout:
+[main a4893d8] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+a4893d816909bd9be249ff4e8bca243b44765a7b
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git switch topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Switched to branch 'topic'
+$ (cd <TMP>/repo && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+a4893d816909bd9be249ff4e8bca243b44765a7b
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+84085b899b816725eac073f0a9b0e6839324e0e2
+stderr:
+
+<empty>
+Fixture object IDs: A=45dfcffeab796a0d975431982b5feb41f6df47cc B=84085b899b816725eac073f0a9b0e6839324e0e2 C=a4893d816909bd9be249ff4e8bca243b44765a7b
+Missing global-config parent verified before test.
+$ (cd <TMP>/repo && git config --global core.ignorecase false)
+exit code: 255
+stdout:
+
+<empty>
+stderr:
+error: could not lock config file <TMP>/isolated-home/missing-parent/.gitconfig: No such file or directory
+$ (cd <TMP>/repo && git config --global --get core.ignorecase)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Failure category verified: global config file create/lock; the missing configured parent and nonzero result are the basis, not exact diagnostic wording or exit number.
+$ (cd <TMP>/repo && git config --global core.ignorecase false)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --global --get core.ignorecase)
+exit code: 0
+stdout:
+false
+stderr:
+
+<empty>
+Global core.ignorecase verified: false
+$ (cd <TMP>/repo && git config --local --get core.ignorecase)
+exit code: 0
+stdout:
+true
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --get core.ignorecase)
+exit code: 0
+stdout:
+true
+stderr:
+
+<empty>
+Repository-local core.ignorecase: true
+Effective repository core.ignorecase: true
+Local-over-global precedence verified.
+PASS: missing-parent failure, correction, and config precedence verified.
+
+Checker process exit code: 0

@@ -1,0 +1,10 @@
+Expected assertions:
+- The repository starts with main at C and topic at B, and topic is checked out.
+- The configured global config parent and file are absent initially.
+- The assigned global config command exits nonzero and reports a config-related failure; exact wording and exit number are not fixed.
+- The failed attempt does not create the global config file or write core.ignorecase.
+- After creating the missing parent, the same command exits successfully.
+- The global query returns false.
+- Local core.ignorecase is reported independently; if set, it determines the effective repository value, otherwise the global false value is effective.
+- Every assertion and subprocess return code is checked; any failure exits nonzero.
+- Git test data and config files remain inside a temporary directory.

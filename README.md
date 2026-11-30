@@ -1160,6 +1160,9 @@ git config --list
 ```sh
 git config --global core.ignorecase false
 ```
+**Troubleshooting:** The parent directory of the global Git config file must exist and be writable. If it is missing, Git cannot create or lock the config file and the command fails. Create the parent directory with `mkdir -p <parent-directory>` (replace the placeholder with the directory containing the configured global config file), then rerun `git config --global core.ignorecase false`. Verify the global value with `git config --global --get core.ignorecase`.
+
+`core.ignorecase` is an internal compatibility setting for filesystem behavior; it does not make the filesystem itself case-sensitive. A repository-local setting can override the global value. For example, `git init` may set local `core.ignorecase=true` on a case-insensitive filesystem, so changing the global value does not automatically change every repository's effective value.
 
 ### Add custom editors.
 ```sh
