@@ -1453,6 +1453,33 @@ git clean -f
 git clean -f -d
 ```
 
+<details>
+<summary>Before and after: what git clean -f -d changes</summary>
+
+`git clean` deletes untracked paths from the working tree and nothing else. `-f` is needed to actually delete anything (Git refuses by default because of `clean.requireForce`), and `-d` lets it remove untracked directories too.
+
+Example: `main` is at commit C, `topic` at B, an edit to `notes.txt` is staged, and there are some untracked and ignored files.
+
+```text
+               before                       after git clean -f -d
+HEAD           -> main                      -> main                   same
+branch refs    main=C  topic=B              main=C  topic=B           same
+commits        A <- B <- C                  A <- B <- C               same
+index          notes.txt (staged edit)      notes.txt (staged edit)   same
+               todo.txt                     todo.txt                  same
+working tree   notes.txt  todo.txt          notes.txt  todo.txt       same
+               scratch.txt    (untracked)   -                         removed
+               build/out.txt  (untracked)   -                         removed
+               debug.log      (ignored)     debug.log                 kept
+```
+
+* Preview with `git clean -n -d`. It lists exactly the paths the real run will remove.
+* Without `-d`, untracked directories like `build/` are left in place. Ignored files stay unless you add `-x`.
+* An untracked directory that is itself a Git repository is kept too. Removing it takes `-f` twice: `git clean -ff -d`.
+* Git never stored the untracked files, so there is no commit, reflog entry or stash to restore them from.
+
+</details>
+
 ### Undo assume-unchanged.
 ```sh
 git update-index --no-assume-unchanged <file_name>
