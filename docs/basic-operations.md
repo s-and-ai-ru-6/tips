@@ -62,8 +62,13 @@ git cherry -v master
 
 ## Amend author.
 ```sh
-git commit --amend --author='Author Name <email@address.com>'
+git add -- "release notes.txt" "sample data"
+git commit --amend --author='Course Student <student@example.invalid>'
 ```
+
+Quote paths that contain spaces. Use `--` between options and pathspecs to
+separate filenames from revisions when a name could also be a branch, tag,
+or commit expression.
 
 ---
 

@@ -279,7 +279,9 @@ git cherry -v master
 
 ### Amend author.
 ```sh
-git commit --amend --author='Author Name <email@address.com>'
+git add -- "release notes.txt" "sample data"
+git commit --amend --author='Course Student <student@example.invalid>'
+# Quote paths with spaces and use -- before pathspecs when a name could be ambiguous.
 ```
 
 ### Stage parts of a changed file, instead of the entire file
@@ -1200,6 +1202,11 @@ git config --global <specific command e.g branch, diff> <true, false or always>
 ```sh
 git config --global alias.undo '!f() { git reset --hard $(git rev-parse --abbrev-ref HEAD)@{${1-1}}; }; f'
 ```
+**Troubleshooting:**
+
+- **Trigger:** Run `git undo 2` on `topic`, a branch created at commit B.
+- **Error category:** Git exits non-zero when the requested reflog entry is not available, such as `topic@{1}` on a branch with only one reflog entry.
+- **Correction:** On `main`, run `git undo 1` to reset to the dynamically resolved commit B (`main@{1}`).
 
 ### Edit [local/global] git config
 ```sh

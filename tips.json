@@ -160,7 +160,7 @@
     },
     {
         "title": "Amend author.",
-        "tip": "git commit --amend --author='Author Name <email@address.com>'",
+        "tip": "git add -- \"release notes.txt\" \"sample data\"\ngit commit --amend --author='Course Student <student@example.invalid>'\n# Quote paths with spaces and use -- before pathspecs when a name could be ambiguous.",
         "category": "Basic Operations"
     },
     {
@@ -799,7 +799,12 @@
     {
         "title": "Alias: git undo",
         "tip": "git config --global alias.undo '!f() { git reset --hard $(git rev-parse --abbrev-ref HEAD)@{${1-1}}; }; f'",
-        "category": "Setup and Config"
+        "category": "Setup and Config",
+        "troubleshooting": {
+            "trigger": "Run `git undo 2` on `topic`, a branch created at commit B.",
+            "error": "Git exits non-zero when the requested reflog entry is not available, such as `topic@{1}` on a branch with only one reflog entry.",
+            "correction": "On `main`, run `git undo 1` to reset to the dynamically resolved commit B (`main@{1}`)."
+        }
     },
     {
         "title": "Add object notes",

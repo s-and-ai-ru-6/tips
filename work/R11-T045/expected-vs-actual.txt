@@ -1,0 +1,9 @@
+Expected main commit count: 3; actual: 3
+Expected main tip: 78347653c1285a5bb9ca4c874cfc37da85156919; actual HEAD: 78347653c1285a5bb9ca4c874cfc37da85156919
+Expected B object: 38090e38cbbfeaae1e9405cc713dae87aca62c4e; actual topic start: 38090e38cbbfeaae1e9405cc713dae87aca62c4e
+Expected author after amend: Course Student <student@example.invalid>; actual: Course Student <student@example.invalid>
+Expected amended commit to differ from before-amend object 733b16b85cfb544bf6475bdcb6c03a5a712bf35b; actual amended object: de11fc1e84d706df6f928c14e50fb6667c4ce7de
+Expected topic parent: 38090e38cbbfeaae1e9405cc713dae87aca62c4e; actual: 38090e38cbbfeaae1e9405cc713dae87aca62c4e
+Expected clean spaced-path commit; actual status: clean
+Expected spaced paths to remain distinct; actual release notes.txt='release candidate', sample data/items.txt='sample'
+Dynamic commit IDs: A=59fddf26ea5485a04e04b81e73ba64b10472a2d3, B=38090e38cbbfeaae1e9405cc713dae87aca62c4e, C=78347653c1285a5bb9ca4c874cfc37da85156919

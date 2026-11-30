@@ -36,6 +36,12 @@ Object.keys(categories).sort().forEach(cat => {
         
         content += `\n### ${tip.title}\n`;
         content += `\`\`\`sh\n${tip.tip}\n\`\`\`\n`;
+        if (tip.troubleshooting) {
+            content += `**Troubleshooting:**\n\n`;
+            content += `- **Trigger:** ${tip.troubleshooting.trigger}\n`;
+            content += `- **Error category:** ${tip.troubleshooting.error}\n`;
+            content += `- **Correction:** ${tip.troubleshooting.correction}\n`;
+        }
         if (tip.alternatives) {
             content += `**Alternatives:**\n`;
             let alts = Array.isArray(tip.alternatives) ? tip.alternatives : [tip.alternatives];

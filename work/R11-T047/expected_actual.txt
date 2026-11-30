@@ -1,0 +1,12 @@
+Dynamic commit IDs:
+A=d52efc39a07c637b5a8fa946fd384c0c13a18e01
+B=310e49abc5709390db0db26f9beb31df5259f508
+C=f93838e496dbfbde65ee0a243594a4f2c6138d19
+
+Bad case:
+Expected: nonzero exit and topic HEAD remains B
+Actual: exit 128; topic HEAD 310e49abc5709390db0db26f9beb31df5259f508; stderr category contains entries
+
+Repaired case:
+Expected: zero exit; main HEAD equals B; todo.txt absent
+Actual: exit 0; main HEAD 310e49abc5709390db0db26f9beb31df5259f508; todo.txt absent

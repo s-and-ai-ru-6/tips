@@ -1,0 +1,7 @@
+Repository: temporary local repository
+Branch: main
+Author: Course Student <student@example.invalid>
+Commits: A=alpha in notes.txt, B=append beta, C=todo.txt
+Additional branch: topic from B
+Files: release notes.txt and sample data/
+Operation: git commit --amend --author='Course Student <student@example.invalid>'

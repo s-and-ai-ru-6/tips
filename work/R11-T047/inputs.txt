@@ -1,0 +1,7 @@
+Setup: main, Course Student <student@example.invalid>, commits A/B/C
+A: notes.txt contains alpha\n
+B: notes.txt appends beta\n
+C: todo.txt contains one\n
+Branch topic created at B
+Bad command: git undo 2 while checked out on topic
+Correction: git undo 1 while checked out on main
