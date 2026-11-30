@@ -1,0 +1,173 @@
+{
+  "task": "R11-T030",
+  "guide": "Prunes references to remove branches that have been deleted in the remote.",
+  "command": "python3 work/R11-T030/check.py",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7",
+    "os": "Darwin"
+  },
+  "fixture": "main: A(notes.txt=alpha) - B(append beta) - C(todo.txt=one); topic at B; main and topic pushed to a bare file:// origin; a second clone deletes topic on origin",
+  "commands": [
+    "git init -q -b main repo",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git rev-parse topic",
+    "git init -q --bare -b main <tmp>/origin.git",
+    "git remote add origin file://<tmp>/origin.git",
+    "git push -q -u origin main topic",
+    "git clone -q file://<tmp>/origin.git repo2",
+    "git clone -q file://<tmp>/origin.git repo3",
+    "git config fetch.prune true",
+    "git clone -q file://<tmp>/origin.git repo4",
+    "git config remote.origin.prune true",
+    "git clone -q file://<tmp>/origin.git teammate",
+    "git push -q origin --delete topic",
+    "git fetch -q",
+    "git for-each-ref --format=%(refname)",
+    "git for-each-ref --format=%(refname)",
+    "git symbolic-ref HEAD",
+    "git rev-parse main",
+    "git rev-parse topic",
+    "git write-tree",
+    "git status --porcelain",
+    "git fetch -p",
+    "git for-each-ref --format=%(refname)",
+    "git symbolic-ref HEAD",
+    "git rev-parse main",
+    "git rev-parse topic",
+    "git write-tree",
+    "git status --porcelain",
+    "git merge-base --is-ancestor 0d84c4f66f36dbab41aa4686ec3b83a581234a8d topic",
+    "git merge-base --is-ancestor 0d84c4f66f36dbab41aa4686ec3b83a581234a8d main",
+    "git branch -vv",
+    "git fetch -q",
+    "git for-each-ref --format=%(refname)",
+    "git fetch -q",
+    "git for-each-ref --format=%(refname)",
+    "git for-each-ref --format=%(refname)",
+    "git remote prune --dry-run origin",
+    "git for-each-ref --format=%(refname)",
+    "git for-each-ref --format=%(refname)",
+    "git remote prune origin",
+    "git for-each-ref --format=%(refname)",
+    "git --version"
+  ],
+  "checks": [
+    {
+      "check": "plain git fetch keeps the stale origin/topic",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "git fetch -p reports origin/topic as deleted",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "the only ref removed is refs/remotes/origin/topic",
+      "expected": [
+        "refs/remotes/origin/topic"
+      ],
+      "actual": [
+        "refs/remotes/origin/topic"
+      ],
+      "passed": true
+    },
+    {
+      "check": "no ref was added",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "check": "local topic still points at commit B",
+      "expected": "0d84c4f66f36dbab41aa4686ec3b83a581234a8d",
+      "actual": "0d84c4f66f36dbab41aa4686ec3b83a581234a8d",
+      "passed": true
+    },
+    {
+      "check": "HEAD, main, index and working tree unchanged",
+      "expected": {
+        "HEAD": "refs/heads/main",
+        "main": "cf5a0bbb51c090068dd3dc5f5d4231b48eb0722d",
+        "topic": "0d84c4f66f36dbab41aa4686ec3b83a581234a8d",
+        "index_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "status": []
+      },
+      "actual": {
+        "HEAD": "refs/heads/main",
+        "main": "cf5a0bbb51c090068dd3dc5f5d4231b48eb0722d",
+        "topic": "0d84c4f66f36dbab41aa4686ec3b83a581234a8d",
+        "index_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "status": []
+      },
+      "passed": true
+    },
+    {
+      "check": "commit B is still reachable from local topic and main",
+      "expected": [
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "passed": true
+    },
+    {
+      "check": "git branch -vv marks topic's upstream as gone",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "with fetch.prune=true a plain git fetch already removes origin/topic",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "check": "with remote.origin.prune=true a plain git fetch removes it too",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "check": "second clone still has the stale origin/topic",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "remote prune --dry-run names origin/topic without removing it",
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "check": "git remote prune origin removes the same single ref",
+      "expected": [
+        "refs/remotes/origin/topic"
+      ],
+      "actual": [
+        "refs/remotes/origin/topic"
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}
