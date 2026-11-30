@@ -1,0 +1,139 @@
+{
+  "task": "R11-T053",
+  "command": "git clone --filter=blob:none --sparse <url> && cd <repo> && git sparse-checkout set <dir1> <dir2>",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.9.6"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "commits": {
+      "A": "c00042b4a76a549e061f5cdb177cb721aaac2f03",
+      "B": "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+      "C": "9d1e759172181307d4c90500ab728596eeb99022",
+      "D": "cd8d3668afde1af5ea8945f92b040edeaf93188e"
+    },
+    "topic_at_B": "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+    "remote_url": "file://<tmp>/remote.git",
+    "expected_tree": "f74c499e592da2bd934068a0c22b08acaeed2db2"
+  },
+  "expected_vs_actual": {
+    "checks": [
+      {
+        "check": "initial --sparse clone skips subdirectories (S) and keeps root files (H)",
+        "expected": [
+          "S app/main.txt",
+          "S docs/guide.txt",
+          "H notes.txt",
+          "H todo.txt"
+        ],
+        "actual": [
+          "S app/main.txt",
+          "S docs/guide.txt",
+          "H notes.txt",
+          "H todo.txt"
+        ],
+        "passed": true
+      },
+      {
+        "check": "sparse-checkout set docs app materializes both directories",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "check": "mistake (sparse-checkout set docs) hides app/ from worktree while keeping docs/ and HEAD object",
+        "expected": [
+          true,
+          true,
+          "code\n",
+          "f74c499e592da2bd934068a0c22b08acaeed2db2",
+          [
+            "S app/main.txt",
+            "H docs/guide.txt",
+            "H notes.txt",
+            "H todo.txt"
+          ]
+        ],
+        "actual": [
+          true,
+          true,
+          "code\n",
+          "f74c499e592da2bd934068a0c22b08acaeed2db2",
+          [
+            "S app/main.txt",
+            "H docs/guide.txt",
+            "H notes.txt",
+            "H todo.txt"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "check": "git sparse-checkout add app restores app/main.txt",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "check": "git sparse-checkout disable turns off core.sparseCheckout, marks all files H, and matches saved HEAD^{tree} and contents",
+        "expected": [
+          "false",
+          true,
+          "f74c499e592da2bd934068a0c22b08acaeed2db2",
+          "f74c499e592da2bd934068a0c22b08acaeed2db2",
+          [
+            "H app/main.txt",
+            "H docs/guide.txt",
+            "H notes.txt",
+            "H todo.txt"
+          ],
+          {
+            "notes.txt": "alpha\nbeta\n",
+            "todo.txt": "one\n",
+            "docs/guide.txt": "guide\n",
+            "app/main.txt": "code\n"
+          }
+        ],
+        "actual": [
+          "false",
+          true,
+          "f74c499e592da2bd934068a0c22b08acaeed2db2",
+          "f74c499e592da2bd934068a0c22b08acaeed2db2",
+          [
+            "H app/main.txt",
+            "H docs/guide.txt",
+            "H notes.txt",
+            "H todo.txt"
+          ],
+          {
+            "notes.txt": "alpha\nbeta\n",
+            "todo.txt": "one\n",
+            "docs/guide.txt": "guide\n",
+            "app/main.txt": "code\n"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "check": "deleted untracked file cannot be recovered by sparse-checkout disable",
+        "expected": true,
+        "actual": true,
+        "passed": true
+      },
+      {
+        "check": "sparse-checkout disable fails when missing promisor remote blobs cannot be fetched",
+        "expected": [
+          true,
+          true
+        ],
+        "actual": [
+          true,
+          true
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "passed": true
+}

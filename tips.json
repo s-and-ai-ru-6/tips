@@ -987,7 +987,36 @@
     {
         "title": "Sparse checkout: clone only specific directories",
         "tip": "git clone --filter=blob:none --sparse <url> && cd <repo> && git sparse-checkout set <dir1> <dir2>",
-        "category": "Basic Operations"
+        "category": "Basic Operations",
+        "detailsTitle": "Recovery: restore directories hidden by git sparse-checkout set",
+        "details": [
+            "`git sparse-checkout set <dir>` replaces the active directory list rather than adding to it. Passing only `docs` when you already had `docs` and `app` checked out marks `app/` files with `S` (skip-worktree) in the index and removes `app/` from the working tree.",
+            "",
+            "**Recovery point.** Nothing was deleted from history: `HEAD^{tree}`, branch refs, and the index entries remain intact, and the original blobs are available locally or from the promisor remote (`origin`).",
+            "",
+            "```sh",
+            "git sparse-checkout set docs       # reversible mistake: hides app/ from worktree",
+            "git ls-files -t                    # shows S app/main.txt (skip-worktree)",
+            "git sparse-checkout add app        # option 1: add app/ back to the sparse cone",
+            "git sparse-checkout disable        # option 2: restore the full HEAD tree",
+            "```",
+            "",
+            "**Verification.** After `git sparse-checkout disable`, confirm every file is back and matches `HEAD^{tree}`:",
+            "",
+            "```sh",
+            "git config --bool core.sparseCheckout  # prints false once disabled",
+            "git ls-files -t                         # every tracked file is H (no S entries)",
+            "git rev-parse HEAD^{tree}               # matches git write-tree and pre-mistake tree hash",
+            "```",
+            "",
+            "**What this method cannot recover:**",
+            "",
+            "* Untracked or `.gitignore`d files removed from disk (never stored in Git objects).",
+            "* Uncommitted local changes that were previously discarded with `reset --hard` or `checkout --`.",
+            "* Blobs never downloaded in a `--filter=blob:none` clone if the `origin` promisor remote is offline or deleted (`fatal: could not fetch ... from promisor remote`).",
+            "",
+            "Verified in a temporary repository with a local `file://` bare remote via `python3 work/R11-T053/check.py`."
+        ]
     },
     {
         "title": "Enable background maintenance for faster operations",
