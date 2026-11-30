@@ -1,0 +1,6 @@
+Repository: temporary local repository
+Branch: main
+Author: Course Student <student@example.invalid>
+Commits: A creates notes.txt with alpha; B appends beta; C adds todo.txt with one
+Additional branch: topic at B
+Comparison: gawk output format versus portable awk output format

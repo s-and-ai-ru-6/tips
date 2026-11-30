@@ -823,6 +823,12 @@ git log --author='_Your_Name_Here_' --pretty=tformat: --numstat | gawk '{ add +=
 git log --author='_Your_Name_Here_' --pretty=tformat: --numstat | awk '{ add += $1; subs += $2; loc += $1 - $2 } END { printf "added lines: %s, removed lines: %s, total lines: %s
 ", add, subs, loc }' - # on Mac OSX
 ```
+**Comparison:**
+
+| Workflow | Precondition | Observable difference | Reproducible example |
+| --- | --- | --- | --- |
+| GNU awk | `gawk` is installed | Uses GNU awk syntax and prints no commas in the label separators | `printf '1\n' >> one.txt && git add -- one.txt && git commit -m 'gawk example' && git log --author='Course Student' --pretty=tformat: --numstat | gawk '{ add += $1; subs += $2; loc += $1-$2 } END { printf "added lines: %s removed lines: %s total lines: %s\n", add, subs, loc }' -` |
+| Portable awk | `awk` is available (POSIX/macOS) | Uses `awk` and adds commas in the label separators | `git log --author='Course Student' --pretty=tformat: --numstat | awk '{ add += $1; subs += $2; loc += $1-$2 } END { printf "added lines: %s, removed lines: %s, total lines: %s\n", add, subs, loc }' -` |
 
 ### Show all the git-notes
 ```sh

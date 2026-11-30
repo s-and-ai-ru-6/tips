@@ -1,0 +1,8 @@
+Expected main commit count: 3; actual: 3
+Expected topic tip: bea093f921ae5929b09405171df319936dcc9d98; actual: bea093f921ae5929b09405171df319936dcc9d98
+Expected merge base for topic/main: bea093f921ae5929b09405171df319936dcc9d98; actual: bea093f921ae5929b09405171df319936dcc9d98
+Expected topic files: ['notes.txt']; actual: ['notes.txt']
+Expected main files: ['notes.txt', 'todo.txt']; actual: ['notes.txt', 'todo.txt']
+Expected portable awk total: added lines: 3, removed lines: 0, total lines: 3; actual: added lines: 3, removed lines: 0, total lines: 3
+gawk is not installed in the test environment; portability is asserted through the awk workflow and the guide states the gawk precondition.
+Dynamic commit IDs: A=d25ac8767ef53919f9c967dd601409346e2178da, B=bea093f921ae5929b09405171df319936dcc9d98, C=725ce7737023e807ba00810dcc7142c038835d67
