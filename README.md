@@ -1347,6 +1347,11 @@ git stash clear
 git stash drop <stash@{n}>
 ```
 
+| Command | Preconditions | Resulting commit/index/worktree state | Example |
+|---|---|---|---|
+| git stash clear | Saved stash entries exist. No individual stash selection is required. | All stash entries are removed. HEAD, index and working tree remain unchanged. | `git stash clear` |
+| git stash drop 'stash@{0}' | The selected stash entry must exist. | Only the selected stash is removed. Other stash entries remain. HEAD, index and working tree remain unchanged. | `git stash drop 'stash@{0}'` |
+
 ### Stash only unstaged changes
 ```sh
 git stash push --keep-index
