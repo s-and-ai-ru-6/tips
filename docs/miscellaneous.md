@@ -76,8 +76,29 @@ git ls-files --others -i --exclude-standard | xargs zip untracked.zip
 
 ## Send a collection of patches as emails
 ```sh
+# Run from the repository containing the commits to send.
+git status --short
+git branch --show-current
+git diff --cached --stat
+
+# git send-email sends commits, not staged or unstaged changes; commit intended changes first.
+# Configure the sender and SMTP transport for this repository (use your mail provider's values).
+git config --local user.name "Your Name"
+git config --local user.email you@example.com
+git config --local sendemail.from you@example.com
+git config --local sendemail.smtpServer smtp.example.com
+git config --local sendemail.smtpEncryption tls
+git config --local sendemail.smtpServerPort 587
+git config --local sendemail.smtpUser your-account
+# Store/retrieve the SMTP password with a Git credential helper; do not put it in this command.
+
+# Review the commit range, then send it to the maintainer.
+git send-email --to=maintainer@example.com topic..main
+
+# Alternatively, send prepared patch files or a directory of patches.
 git send-email [<options>] <file|directory>…
 
+# The direct revision-list form above accepts format-patch options as well.
 git send-email [<options>] <format-patch options>
 ```
 

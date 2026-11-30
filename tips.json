@@ -950,7 +950,7 @@
     },
     {
         "title": "Send a collection of patches as emails",
-        "tip": "git send-email [<options>] <file|directory>\u2026\n\ngit send-email [<options>] <format-patch options>",
+        "tip": "# Run from the repository containing the commits to send.\ngit status --short\ngit branch --show-current\ngit diff --cached --stat\n\n# git send-email sends commits, not staged or unstaged changes; commit intended changes first.\n# Configure the sender and SMTP transport for this repository (use your mail provider's values).\ngit config --local user.name \"Your Name\"\ngit config --local user.email you@example.com\ngit config --local sendemail.from you@example.com\ngit config --local sendemail.smtpServer smtp.example.com\ngit config --local sendemail.smtpEncryption tls\ngit config --local sendemail.smtpServerPort 587\ngit config --local sendemail.smtpUser your-account\n# Store/retrieve the SMTP password with a Git credential helper; do not put it in this command.\n\n# Review the commit range, then send it to the maintainer.\ngit send-email --to=maintainer@example.com topic..main\n\n# Alternatively, send prepared patch files or a directory of patches.\ngit send-email [<options>] <file|directory>\u2026\n\n# The direct revision-list form above accepts format-patch options as well.\ngit send-email [<options>] <format-patch options>",
         "category": "Miscellaneous"
     },
     {

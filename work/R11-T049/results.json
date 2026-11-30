@@ -1,0 +1,61 @@
+{
+  "inputs": {
+    "branch": "main",
+    "author": [
+      "Course Student",
+      "student@example.invalid"
+    ],
+    "commits": [
+      "A creates notes.txt containing alpha\\n",
+      "B appends beta\\n to notes.txt",
+      "C creates todo.txt containing one\\n"
+    ],
+    "topic_branch": "topic at commit B",
+    "global_config": "isolated temp path; system config disabled"
+  },
+  "expected": {
+    "current_branch": "main",
+    "commit_count": "3",
+    "topic_commit": "38d008d677fea4c9afda96662561be9ca929fbe8",
+    "main_commit": "f6c0d143354825752d204e044983cc042cb40818",
+    "merge_base": "38d008d677fea4c9afda96662561be9ca929fbe8",
+    "notes": "alpha\nbeta\n",
+    "todo": "one\n",
+    "working_tree": "",
+    "staged_changes": "",
+    "local_author": "Course Student",
+    "local_email": "student@example.invalid",
+    "local_sender": "student@example.invalid",
+    "local_smtp_server": "smtp.example.invalid",
+    "local_smtp_encryption": "tls",
+    "local_smtp_port": "587",
+    "global_config_created": false
+  },
+  "actual": {
+    "current_branch": "main",
+    "commit_count": "3",
+    "topic_commit": "38d008d677fea4c9afda96662561be9ca929fbe8",
+    "main_commit": "f6c0d143354825752d204e044983cc042cb40818",
+    "merge_base": "38d008d677fea4c9afda96662561be9ca929fbe8",
+    "notes": "alpha\nbeta\n",
+    "todo": "one\n",
+    "working_tree": "",
+    "staged_changes": "",
+    "local_author": "Course Student",
+    "local_email": "student@example.invalid",
+    "local_sender": "student@example.invalid",
+    "local_smtp_server": "smtp.example.invalid",
+    "local_smtp_encryption": "tls",
+    "local_smtp_port": "587",
+    "global_config_created": false
+  },
+  "commit_ids": {
+    "A": "0f9db619855892771335e486c766d5dfc3b03d91",
+    "B": "38d008d677fea4c9afda96662561be9ca929fbe8",
+    "C": "f6c0d143354825752d204e044983cc042cb40818"
+  },
+  "tool_versions": {
+    "git": "git version 2.56.1",
+    "python": "Python 3.15.2"
+  }
+}
