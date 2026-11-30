@@ -1,0 +1,137 @@
+{
+  "task": "R11-T054",
+  "commands": [
+    "git range-diff main..origin/topic main..topic",
+    "git range-diff origin/topic...topic"
+  ],
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.9.6"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "remote_url": "file://<tmp>/remote.git",
+    "commits": {
+      "A": "c00042b4a76a549e061f5cdb177cb721aaac2f03",
+      "B": "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+      "C": "9d1e759172181307d4c90500ab728596eeb99022",
+      "D_before_rebase": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+      "D_after_rebase": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e"
+    }
+  },
+  "outputs": {
+    "two_range": "1:  b713ad5 = 1:  fb53db2 D: add feature.txt",
+    "three_dot": "-:  ------- > 1:  9d1e759 C: add todo.txt\n1:  b713ad5 = 2:  fb53db2 D: add feature.txt"
+  },
+  "before_rebase": {
+    "head_ref": "refs/heads/topic",
+    "head_sha": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+    "main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+    "topic_sha": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+    "origin_main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+    "origin_topic_sha": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+    "index_tree": "e58706cad05312733caae2c20fada78232a9d8a2",
+    "status_porcelain": []
+  },
+  "after_rebase": {
+    "head_ref": "refs/heads/topic",
+    "head_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+    "main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+    "topic_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+    "origin_main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+    "origin_topic_sha": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+    "index_tree": "6ad1b8ac45521e740930f4bbb207944a8842f49a",
+    "status_porcelain": []
+  },
+  "after_range_diff": {
+    "head_ref": "refs/heads/topic",
+    "head_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+    "main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+    "topic_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+    "origin_main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+    "origin_topic_sha": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+    "index_tree": "6ad1b8ac45521e740930f4bbb207944a8842f49a",
+    "status_porcelain": []
+  },
+  "expected_vs_actual": {
+    "checks": [
+      {
+        "check": "current branch is topic and rebase moved only refs/heads/topic past D onto C",
+        "expected": [
+          "refs/heads/topic",
+          true,
+          true,
+          "9d1e759172181307d4c90500ab728596eeb99022",
+          "9d1e759172181307d4c90500ab728596eeb99022",
+          "b713ad5ca7e7c46df61347bb11cc6abac63fbcca"
+        ],
+        "actual": [
+          "refs/heads/topic",
+          true,
+          true,
+          "9d1e759172181307d4c90500ab728596eeb99022",
+          "9d1e759172181307d4c90500ab728596eeb99022",
+          "b713ad5ca7e7c46df61347bb11cc6abac63fbcca"
+        ],
+        "passed": true
+      },
+      {
+        "check": "two-range `git range-diff main..origin/topic main..topic` pairs D with rebased D' and excludes C",
+        "expected": [
+          true,
+          true,
+          false
+        ],
+        "actual": [
+          true,
+          true,
+          false
+        ],
+        "passed": true
+      },
+      {
+        "check": "three-dot `git range-diff origin/topic...topic` includes C on main plus D = D'",
+        "expected": [
+          true,
+          true
+        ],
+        "actual": [
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "check": "git range-diff leaves all local/remote refs, index, and worktree unchanged",
+        "expected": [
+          {
+            "head_ref": "refs/heads/topic",
+            "head_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+            "main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+            "topic_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+            "origin_main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+            "origin_topic_sha": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+            "index_tree": "6ad1b8ac45521e740930f4bbb207944a8842f49a",
+            "status_porcelain": []
+          },
+          []
+        ],
+        "actual": [
+          {
+            "head_ref": "refs/heads/topic",
+            "head_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+            "main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+            "topic_sha": "fb53db285165f6cdaaeccb16a1f4e86ae9ff217e",
+            "origin_main_sha": "9d1e759172181307d4c90500ab728596eeb99022",
+            "origin_topic_sha": "b713ad5ca7e7c46df61347bb11cc6abac63fbcca",
+            "index_tree": "6ad1b8ac45521e740930f4bbb207944a8842f49a",
+            "status_porcelain": []
+          },
+          []
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "passed": true
+}

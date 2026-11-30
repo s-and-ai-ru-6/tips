@@ -890,6 +890,29 @@ git range-diff <base>..<old-tip> <base>..<new-tip>
 git range-diff <rev1>...<rev2>
 ```
 
+<details>
+<summary>Branch and remote refs: comparing origin/topic vs rebased topic</summary>
+
+Suppose `main` (`origin/main`) is at commit `C`, and `topic` (branched from `B` with commit `D`) was previously pushed to `origin/topic`. On `topic`, you run `git rebase main`, which rewrites `D` onto `C` as `D'`.
+
+* **Which branch is affected:** `git rebase main` moves only local `refs/heads/topic` (`D` -> `D'`) and updates `HEAD` (pointing to `topic`) and the working tree/index to `D'`. `refs/heads/main`, `refs/remotes/origin/main`, and `refs/remotes/origin/topic` remain fixed (`origin/topic` still points at `D` until you push).
+* **Read-only inspection:** Running `git range-diff` afterwards modifies no refs, index entries, or working-tree files.
+
+```sh
+# Compare old remote-tracking branch vs new local rebased branch against main:
+git range-diff main..origin/topic main..topic
+# Output: 1: <old-D> = 1: <new-D'> D: add feature.txt
+
+# Alternative three-dot form (also shows commits pulled onto main between B and C):
+git range-diff origin/topic...topic
+```
+
+Use the two-range form `main..origin/topic main..topic` when `main` moved forward while you worked on `topic`: it isolates only `topic`'s commits, whereas `origin/topic...topic` includes commit `C` from `main` in the right-hand range.
+
+Verified in a temporary repository with a local `file://` bare remote via `python3 work/R11-T054/check.py`.
+
+</details>
+
 ### Automate bisect with a test script
 ```sh
 git bisect start <bad> <good> && git bisect run <script>
