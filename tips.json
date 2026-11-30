@@ -301,10 +301,26 @@
     {
         "title": "Delete all stored stashes",
         "tip": "git stash clear",
+        
         "alternatives": [
             "git stash drop <stash@{n}>"
         ],
+        "comparison": [
+            {
+                "command": "git stash clear",
+                "preconditions": "Saved stash entries exist. No individual stash selection is required.",
+                "result": "All stash entries are removed. HEAD, index and working tree remain unchanged.",
+                "example": "git stash clear"
+            },
+            {
+                "command": "git stash drop 'stash@{0}'",
+                "preconditions": "The selected stash entry must exist.",
+            "result": "Only the selected stash is removed. Other stash entries remain. HEAD, index and working tree remain unchanged.",
+            "example": "git stash drop 'stash@{0}'"
+            }
+        ],
         "category": "Stashing"
+
     },
     {
         "title": "Grab a single file from a stash",
@@ -1087,6 +1103,13 @@
         "title": "Stash specific files",
         "tip": "git stash push -m '<message>' <file1> <file2>",
         "category": "Stashing"
+    },
+    {
+        "title": "Demonstrate git stash push failure",
+        "tip": "git stash push --invalid-option",
+        "category": "Stashing",
+        "example": "git stash push --invalid-option",
+        "expected_result": "The command fails because --invalid-option is not supported."
     },
     {
         "title": "Show a diffstat summary of a stash",

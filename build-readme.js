@@ -43,6 +43,15 @@ Object.keys(categories).sort().forEach(cat => {
                 content += `\`\`\`sh\n${alt}\n\`\`\`\n`;
             });
         }
+
+        if (tip.comparison) {
+            content += "\n| Command | Preconditions | Resulting commit/index/worktree state | Example |\n";
+            content += "|---|---|---|---|\n";
+
+            tip.comparison.forEach(row => {
+                content += `| ${row.command} | ${row.preconditions} | ${row.result} | \`${row.example}\` |\n`;
+            });
+        }
     });
 });
 
