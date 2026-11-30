@@ -43,6 +43,13 @@ Object.keys(categories).sort().forEach(cat => {
                 content += `\`\`\`sh\n${alt}\n\`\`\`\n`;
             });
         }
+        if (tip.details) {
+            let lines = Array.isArray(tip.details) ? tip.details : [tip.details];
+            let summary = (tip.detailsTitle || 'More about this tip')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            content += `\n<details>\n<summary>${summary}</summary>\n\n`;
+            content += `${lines.join('\n')}\n\n</details>\n`;
+        }
     });
 });
 
