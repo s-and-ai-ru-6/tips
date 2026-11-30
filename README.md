@@ -600,6 +600,30 @@ git branch -a --contains <commit-ish>
 git branch --contains <commit-ish>
 ```
 
+<details>
+<summary>Recovery: you deleted the only branch that contained the commit</summary>
+
+Run this before deleting a branch. If `git branch -a --contains <commit>` lists only the branch you are about to delete, no other local or remote-tracking branch holds that commit, so after `git branch -D` no branch will contain it. Check `git tag --contains <commit>` too: a tag keeps the commit reachable even when no branch does.
+
+Recovery point: the HEAD reflog. If you ever had the branch checked out when the commit was made, the reflog still has it. `git branch -D` also prints the old tip, as in `Deleted branch topic (was 1a2b3c4).`
+
+```sh
+git branch -D topic                    # the mistake
+git branch -a --contains <commit>      # prints nothing: no branch holds it now
+git reflog                             # find the commit, e.g. HEAD@{1}
+git branch topic <commit>              # recreate the branch at that commit
+git branch --contains <commit>         # verify: topic is listed again
+git rev-parse topic^{tree}             # verify: same tree hash as before
+```
+
+What this does not bring back:
+
+* The branch's settings, such as its upstream (`branch.topic.merge`). Set it again with `git branch -u`.
+* The branch's own reflog. The recreated branch starts a new one.
+* Commits that were never in your HEAD reflog, or anything after the reflog has expired and `git gc` has pruned the unreachable commit.
+
+</details>
+
 ### Rename a branch
 ```sh
 git branch -m <new-branch-name>
