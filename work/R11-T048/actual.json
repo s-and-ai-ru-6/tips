@@ -1,0 +1,15 @@
+{
+  "commit_ids": {
+    "A": "6be68639bb4305e6748ff337127dea5da500ce54",
+    "B": "cefa4ba413ccf8b9452b2afe8051484e7e7b7662",
+    "C": "ed1014644fb605e42e7fe53a79ef9df374ea7ab1"
+  },
+  "current_branch": "topic",
+  "main_commit": "ed1014644fb605e42e7fe53a79ef9df374ea7ab1",
+  "notes.txt": "alpha\nbeta\n",
+  "operation_output": "Rebasing (1/1)\nSuccessfully rebased and updated refs/heads/topic.",
+  "todo.txt": "one\n",
+  "topic_commit": "9c00dc6fc659b2d760e6d02b30dc97326c8f823c",
+  "topic_is_rewritten": true,
+  "topic_parent": "ed1014644fb605e42e7fe53a79ef9df374ea7ab1"
+}

@@ -1,0 +1,9 @@
+{
+  "current_branch": "topic",
+  "main_points_to": "C",
+  "notes.txt": "alpha\nbeta\n",
+  "todo.txt": "one\n",
+  "topic_commit": "rewritten B",
+  "topic_is_rewritten": true,
+  "topic_parent": "C"
+}

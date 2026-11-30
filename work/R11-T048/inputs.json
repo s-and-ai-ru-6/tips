@@ -1,0 +1,29 @@
+{
+  "author_email": "student@example.invalid",
+  "author_name": "Course Student",
+  "commit_branches": {
+    "A": "main",
+    "B": "topic",
+    "C": "main"
+  },
+  "commits": [
+    {
+      "content": "alpha\n",
+      "file": "notes.txt",
+      "name": "A"
+    },
+    {
+      "append": "beta\n",
+      "file": "notes.txt",
+      "name": "B"
+    },
+    {
+      "content": "one\n",
+      "file": "todo.txt",
+      "name": "C"
+    }
+  ],
+  "guide": "README.md, section: Change a branch base",
+  "initial_branch": "main",
+  "topic_branch": "topic"
+}
