@@ -1403,6 +1403,9 @@ git subtree pull --prefix=<directory_name>/<project_name> --squash git@github.co
 
 ### Create local tag
 ```sh
+# Creates the local ref refs/tags/<tag-name> at the current HEAD commit.
+# No branch moves: with topic checked out, the tag points to topic's commit; main and topic stay unchanged.
+# Does not create or change refs/tags/<tag-name> on any remote; publishing the tag is a separate step.
 git tag <tag-name>
 ```
 

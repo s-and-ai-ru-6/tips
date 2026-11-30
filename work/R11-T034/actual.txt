@@ -1,0 +1,210 @@
+Path redaction: <TMP> denotes temporary test directories; no personal local paths are included.
+
+$ python3 work/R11-T034/check.py
+$ (cd <TMP>/repo && git init -b main)
+Initialized empty Git repository in <TMP>/repo/.git/
+exit code: 0
+$ (cd <TMP>/repo && git config user.name Course Student)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git config user.email student@example.invalid)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git add notes.txt)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git commit -m A)
+[main (root-commit) 7c550b0] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+7c550b083974e3c43468d689b7bfe6494c4cdd4e
+exit code: 0
+$ (cd <TMP>/repo && git add notes.txt)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git commit -m B)
+[main a4fb583] B
+ 1 file changed, 1 insertion(+)
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36
+exit code: 0
+$ (cd <TMP>/repo && git branch topic)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git add todo.txt)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git commit -m C)
+[main d050aad] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+d050aadc2c835331b2dfac6ca0c8fa436688379e
+exit code: 0
+$ (cd <TMP>/repo && git switch topic)
+Switched to branch 'topic'
+exit code: 0
+$ (cd <TMP> && git init --bare -b main <TMP>/remote.git)
+Initialized empty Git repository in <TMP>/remote.git/
+exit code: 0
+$ (cd <TMP>/repo && git remote add origin file://<TMP>/remote.git)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git push origin main:refs/heads/main topic:refs/heads/topic)
+To file://<TMP>/remote.git
+ * [new branch]      main -> main
+ * [new branch]      topic -> topic
+exit code: 0
+Captured commit IDs:
+A: 7c550b083974e3c43468d689b7bfe6494c4cdd4e
+B: a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36
+C: d050aadc2c835331b2dfac6ca0c8fa436688379e
+=== before git tag v1.0 ===
+$ (cd <TMP>/repo && git for-each-ref --format=%(refname) %(objectname) %(objecttype))
+refs/heads/main d050aadc2c835331b2dfac6ca0c8fa436688379e commit
+refs/heads/topic a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36 commit
+refs/remotes/origin/main d050aadc2c835331b2dfac6ca0c8fa436688379e commit
+refs/remotes/origin/topic a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36 commit
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36
+exit code: 0
+$ (cd <TMP>/repo && git symbolic-ref HEAD)
+refs/heads/topic
+exit code: 0
+$ (cd <TMP>/repo && git ls-remote --refs origin)
+d050aadc2c835331b2dfac6ca0c8fa436688379e	refs/heads/main
+a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36	refs/heads/topic
+exit code: 0
+$ (cd <TMP>/repo && git tag v1.0)
+<no output>
+exit code: 0
+=== after git tag v1.0 ===
+$ (cd <TMP>/repo && git for-each-ref --format=%(refname) %(objectname) %(objecttype))
+refs/heads/main d050aadc2c835331b2dfac6ca0c8fa436688379e commit
+refs/heads/topic a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36 commit
+refs/remotes/origin/main d050aadc2c835331b2dfac6ca0c8fa436688379e commit
+refs/remotes/origin/topic a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36 commit
+refs/tags/v1.0 a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36 commit
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36
+exit code: 0
+$ (cd <TMP>/repo && git symbolic-ref HEAD)
+refs/heads/topic
+exit code: 0
+$ (cd <TMP>/repo && git ls-remote --refs origin)
+d050aadc2c835331b2dfac6ca0c8fa436688379e	refs/heads/main
+a4fb5838e4c2746aad6eb2df0db0f86c23fc4e36	refs/heads/topic
+exit code: 0
+PASS: all local-tag state assertions passed
+exit code: 0
+
+INTENTIONAL FAILURE TEST: changed expected tag target in a temporary copy outside the repository.
+$ python3 <TMP>/check-expected-mismatch.py
+$ (cd <TMP>/repo && git init -b main)
+Initialized empty Git repository in <TMP>/repo/.git/
+exit code: 0
+$ (cd <TMP>/repo && git config user.name Course Student)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git config user.email student@example.invalid)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git add notes.txt)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git commit -m A)
+[main (root-commit) 48e4e28] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+48e4e2876d92871c293442356a2407891ef5743b
+exit code: 0
+$ (cd <TMP>/repo && git add notes.txt)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git commit -m B)
+[main 15c087d] B
+ 1 file changed, 1 insertion(+)
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+15c087dbcec49f13bcbc7ea4279bf1d02bb78c46
+exit code: 0
+$ (cd <TMP>/repo && git branch topic)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git add todo.txt)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git commit -m C)
+[main 9678ff2] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+9678ff25fa3d2f73a56c421964fdbaa8f53f5a42
+exit code: 0
+$ (cd <TMP>/repo && git switch topic)
+Switched to branch 'topic'
+exit code: 0
+$ (cd <TMP> && git init --bare -b main <TMP>/remote.git)
+Initialized empty Git repository in <TMP>/remote.git/
+exit code: 0
+$ (cd <TMP>/repo && git remote add origin file://<TMP>/remote.git)
+<no output>
+exit code: 0
+$ (cd <TMP>/repo && git push origin main:refs/heads/main topic:refs/heads/topic)
+To file://<TMP>/remote.git
+ * [new branch]      main -> main
+ * [new branch]      topic -> topic
+exit code: 0
+Captured commit IDs:
+A: 48e4e2876d92871c293442356a2407891ef5743b
+B: 15c087dbcec49f13bcbc7ea4279bf1d02bb78c46
+C: 9678ff25fa3d2f73a56c421964fdbaa8f53f5a42
+=== before git tag v1.0 ===
+$ (cd <TMP>/repo && git for-each-ref --format=%(refname) %(objectname) %(objecttype))
+refs/heads/main 9678ff25fa3d2f73a56c421964fdbaa8f53f5a42 commit
+refs/heads/topic 15c087dbcec49f13bcbc7ea4279bf1d02bb78c46 commit
+refs/remotes/origin/main 9678ff25fa3d2f73a56c421964fdbaa8f53f5a42 commit
+refs/remotes/origin/topic 15c087dbcec49f13bcbc7ea4279bf1d02bb78c46 commit
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+15c087dbcec49f13bcbc7ea4279bf1d02bb78c46
+exit code: 0
+$ (cd <TMP>/repo && git symbolic-ref HEAD)
+refs/heads/topic
+exit code: 0
+$ (cd <TMP>/repo && git ls-remote --refs origin)
+9678ff25fa3d2f73a56c421964fdbaa8f53f5a42	refs/heads/main
+15c087dbcec49f13bcbc7ea4279bf1d02bb78c46	refs/heads/topic
+exit code: 0
+$ (cd <TMP>/repo && git tag v1.0)
+<no output>
+exit code: 0
+=== after git tag v1.0 ===
+$ (cd <TMP>/repo && git for-each-ref --format=%(refname) %(objectname) %(objecttype))
+refs/heads/main 9678ff25fa3d2f73a56c421964fdbaa8f53f5a42 commit
+refs/heads/topic 15c087dbcec49f13bcbc7ea4279bf1d02bb78c46 commit
+refs/remotes/origin/main 9678ff25fa3d2f73a56c421964fdbaa8f53f5a42 commit
+refs/remotes/origin/topic 15c087dbcec49f13bcbc7ea4279bf1d02bb78c46 commit
+refs/tags/v1.0 15c087dbcec49f13bcbc7ea4279bf1d02bb78c46 commit
+exit code: 0
+$ (cd <TMP>/repo && git rev-parse HEAD)
+15c087dbcec49f13bcbc7ea4279bf1d02bb78c46
+exit code: 0
+$ (cd <TMP>/repo && git symbolic-ref HEAD)
+refs/heads/topic
+exit code: 0
+$ (cd <TMP>/repo && git ls-remote --refs origin)
+9678ff25fa3d2f73a56c421964fdbaa8f53f5a42	refs/heads/main
+15c087dbcec49f13bcbc7ea4279bf1d02bb78c46	refs/heads/topic
+exit code: 0
+ASSERTION FAILED: the only local ref change must be refs/tags/v1.0 at commit B
+exit code: 1

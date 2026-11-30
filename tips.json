@@ -119,7 +119,7 @@
     },
     {
         "title": "Create local tag",
-        "tip": "git tag <tag-name>",
+        "tip": "# Creates the local ref refs/tags/<tag-name> at the current HEAD commit.\n# No branch moves: with topic checked out, the tag points to topic's commit; main and topic stay unchanged.\n# Does not create or change refs/tags/<tag-name> on any remote; publishing the tag is a separate step.\ngit tag <tag-name>",
         "category": "Tagging"
     },
     {

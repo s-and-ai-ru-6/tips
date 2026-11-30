@@ -1,0 +1,8 @@
+Expected assertions:
+- refs/tags/v1.0 is absent before the operation.
+- After `git tag v1.0`, the sole local ref change is refs/tags/v1.0 pointing directly to commit B with object type commit.
+- HEAD remains at B and symbolic HEAD remains refs/heads/topic.
+- refs/heads/main remains at C and refs/heads/topic remains at B.
+- All remote refs are identical before and after the operation.
+- refs/tags/v1.0 is absent from the remote.
+- Every Git subprocess exits 0; any command or assertion failure makes the Python check exit non-zero.

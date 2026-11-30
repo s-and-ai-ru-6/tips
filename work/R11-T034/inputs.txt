@@ -1,0 +1,15 @@
+Task: Verify `git tag v1.0` only creates a local tag ref.
+
+Temporary repository setup:
+- Initialize main.
+- Set repository-local author to Course Student <student@example.invalid>.
+- Commit A: notes.txt contains `alpha\n`.
+- Commit B: notes.txt contains `alpha\nbeta\n`.
+- Create topic at B.
+- Commit C on main: todo.txt contains `one\n`.
+- Switch to topic.
+- Initialize a local bare remote and add it using a file:// URL.
+- Push only main and topic to the bare remote as setup.
+- Snapshot all local refs, HEAD commit, symbolic HEAD, and remote refs immediately before and after `git tag v1.0`.
+
+Environment: test Git commands use a new temporary directory, an isolated HOME/global Git config, GIT_CONFIG_NOSYSTEM=1, and no inherited GIT_* environment variables. No repository paths, personal paths, secrets, or public remotes are used by the check.
