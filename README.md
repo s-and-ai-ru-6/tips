@@ -279,7 +279,9 @@ git cherry -v master
 
 ### Amend author.
 ```sh
-git commit --amend --author='Author Name <email@address.com>'
+git add -- "release notes.txt" "sample data"
+git commit --amend --author='Course Student <student@example.invalid>'
+# Quote paths with spaces and use -- before pathspecs when a name could be ambiguous.
 ```
 
 ### Stage parts of a changed file, instead of the entire file

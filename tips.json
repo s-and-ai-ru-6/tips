@@ -160,7 +160,7 @@
     },
     {
         "title": "Amend author.",
-        "tip": "git commit --amend --author='Author Name <email@address.com>'",
+        "tip": "git add -- \"release notes.txt\" \"sample data\"\ngit commit --amend --author='Course Student <student@example.invalid>'\n# Quote paths with spaces and use -- before pathspecs when a name could be ambiguous.",
         "category": "Basic Operations"
     },
     {
