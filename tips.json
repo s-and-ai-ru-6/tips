@@ -408,7 +408,36 @@
         "alternatives": [
             "git remote prune origin"
         ],
-        "category": "Basic Operations"
+        "category": "Basic Operations",
+        "detailsTitle": "Exercise: predict what git fetch -p changes",
+        "details": [
+            "**Setup.** You pushed both branches with `git push -u origin main topic` (`topic` is behind `main` here). A teammate then deleted `topic` on the remote with `git push origin --delete topic`. You already ran a plain `git fetch`, and `git branch -r` still shows `origin/topic`.",
+            "",
+            "**Predict** before running `git fetch -p`:",
+            "",
+            "1. Will `origin/topic` still exist afterwards?",
+            "2. What happens to your local `topic` branch?",
+            "3. Do your index or working tree change?",
+            "4. Are the commits that were on `topic` lost?",
+            "",
+            "**Run and check:**",
+            "",
+            "```sh",
+            "git fetch -p                 # prints: - [deleted] (none) -> origin/topic",
+            "git branch -r                # origin/topic is gone",
+            "git branch -vv               # topic ... [origin/topic: gone]",
+            "git status                   # nothing changed in index or working tree",
+            "```",
+            "",
+            "**Answers.**",
+            "",
+            "1. No. The only thing that changes is the remote-tracking ref `refs/remotes/origin/topic`, which is deleted. A plain `git fetch` keeps it (unless `fetch.prune` or `remote.origin.prune` is set to true), which is why it was still there.",
+            "2. Nothing. It still points at the same commit. `git branch -vv` now shows its upstream as `gone`. Delete it yourself with `git branch -d topic` if you no longer need it.",
+            "3. No. Pruning only touches remote-tracking refs, so HEAD, the index and the working tree stay as they were.",
+            "4. No. They are still reachable from your local `topic`, and here from `main` as well.",
+            "",
+            "`git remote prune origin` removes the same stale ref without fetching anything new. Add `--dry-run` to see `[would prune] origin/topic` first."
+        ]
     },
     {
         "title": "Delete local branches that has been squash and merged in the remote.",
