@@ -1,0 +1,10 @@
+Expected assertions:
+- The fixture history is A -> B -> C on main, with topic at B and HEAD detached at B before the editor test.
+- The guide command stores the literal global core.editor value $EDITOR.
+- Git invokes the temporary deterministic editor for a commit without -m.
+- The invocation marker exists and the commit subject is the editor-generated message.
+- The editor-created commit has B as its parent and detached HEAD points to that new commit; main remains at C and topic remains at B.
+- The index and worktree are clean after the commit.
+- In omission mode, detached HEAD and the EDITOR fallback can still create the commit, but the explicit global core.editor assertion fails with the decisive-command marker and nonzero exit.
+- Unexpected child-process results or any assertion mismatch make the checker exit nonzero.
+- All test repository/config/editor files are inside auto-cleaned temporary directories.

@@ -1,0 +1,13 @@
+$ git --version
+git version 2.54.0 (Apple Git-157)
+
+$ python3 --version
+Python 3.9.6
+
+$ node --version
+v26.12.1
+
+$ npm --version
+11.20.0
+
+Python checker dependencies: standard library only

@@ -1160,11 +1160,15 @@ git config --list
 ```sh
 git config --global core.ignorecase false
 ```
+**Troubleshooting:** The parent directory of the global Git config file must exist and be writable. If it is missing, Git cannot create or lock the config file and the command fails. Create the parent directory with `mkdir -p <parent-directory>` (replace the placeholder with the directory containing the configured global config file), then rerun `git config --global core.ignorecase false`. Verify the global value with `git config --global --get core.ignorecase`.
+
+`core.ignorecase` is an internal compatibility setting for filesystem behavior; it does not make the filesystem itself case-sensitive. A repository-local setting can override the global value. For example, `git init` may set local `core.ignorecase=true` on a case-insensitive filesystem, so changing the global value does not automatically change every repository's effective value.
 
 ### Add custom editors.
 ```sh
 git config --global core.editor '$EDITOR'
 ```
+**How it works:** The single quotes make the shell pass the literal `$EDITOR` to Git; they do not expand it now. Git stores that value and expands it through a shell only when a later command needs an editor. `GIT_EDITOR`, if set, takes precedence over `core.editor`. Because the stored value is `$EDITOR`, set `EDITOR` to a usable command or executable path before Git needs an editor. This config command only updates global config; it does not open an editor. Run `python3 work/R11-T038/check.py` to exercise the behavior in temporary repositories.
 
 ### Auto correct typos.
 ```sh

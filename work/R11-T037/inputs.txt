@@ -1,0 +1,18 @@
+Test setup:
+- Create a temporary Git repository on main with a local author identity.
+- Commit A: notes.txt contains alpha followed by a newline.
+- Commit B: append beta and a newline; create topic at B.
+- Commit C on main: todo.txt contains one followed by a newline.
+- Check out topic.
+- Remove inherited GIT_* environment variables for every Git subprocess.
+- Use a temporary HOME, GIT_CONFIG_NOSYSTEM=1, and GIT_CONFIG_GLOBAL=<isolated-home>/missing-parent/.gitconfig.
+- Ensure missing-parent does not exist before testing.
+
+Demonstrated operation:
+1. Run git config --global core.ignorecase false and capture its nonzero exit and diagnostic.
+2. Confirm the global config key was not written.
+3. Create the configured parent directory.
+4. Run the exact original command again and query git config --global --get core.ignorecase.
+5. Report local and effective repository values independently because local config takes precedence over global config.
+
+The checker must use temporary storage only, use dynamic object IDs, redact temporary paths, and avoid relying on exact error wording or a particular nonzero exit code.

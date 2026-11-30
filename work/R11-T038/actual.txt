@@ -1,0 +1,515 @@
+$ (cd <TMP>/repo && git init -b main)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/repo/.git/
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --local user.name 'Course Student')
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --local user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m A)
+exit code: 0
+stdout:
+[main (root-commit) eae68b1] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+eae68b1b01deccc508e899b56fc87fab72fffdeb
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m B)
+exit code: 0
+stdout:
+[main 122be4f] B
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+122be4f596f13b064672d22ba111b3401f87e799
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git branch topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git switch main)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Already on 'main'
+$ (cd <TMP>/repo && git add -- todo.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m C)
+exit code: 0
+stdout:
+[main 7492113] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+749211366e7f4ac4d0406a552755f0ebe895a4b8
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git switch --detach 122be4f596f13b064672d22ba111b3401f87e799)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+HEAD is now at 122be4f B
+$ (cd <TMP>/repo && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+749211366e7f4ac4d0406a552755f0ebe895a4b8
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+122be4f596f13b064672d22ba111b3401f87e799
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+122be4f596f13b064672d22ba111b3401f87e799
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git symbolic-ref --quiet HEAD)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 eae68b1b01deccc508e899b56fc87fab72fffdeb)
+exit code: 0
+stdout:
+eae68b1b01deccc508e899b56fc87fab72fffdeb
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 122be4f596f13b064672d22ba111b3401f87e799)
+exit code: 0
+stdout:
+122be4f596f13b064672d22ba111b3401f87e799 eae68b1b01deccc508e899b56fc87fab72fffdeb
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 749211366e7f4ac4d0406a552755f0ebe895a4b8)
+exit code: 0
+stdout:
+749211366e7f4ac4d0406a552755f0ebe895a4b8 122be4f596f13b064672d22ba111b3401f87e799
+stderr:
+
+<empty>
+Fixture object IDs: A=eae68b1b01deccc508e899b56fc87fab72fffdeb B=122be4f596f13b064672d22ba111b3401f87e799 C=749211366e7f4ac4d0406a552755f0ebe895a4b8
+$ (cd <TMP>/repo && git config --global --get core.editor)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --global core.editor '$EDITOR')
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --global --get core.editor)
+exit code: 0
+stdout:
+$EDITOR
+stderr:
+
+<empty>
+Global core.editor verified as literal: $EDITOR
+$ (cd <TMP>/repo && git add -- editor-test.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit)
+exit code: 0
+stdout:
+[detached HEAD 27c90e3] R11-T038 editor-generated message
+ 1 file changed, 1 insertion(+)
+ create mode 100644 editor-test.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+27c90e39890fa631139aa7c1d6b014df54f79857
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git symbolic-ref --quiet HEAD)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+122be4f596f13b064672d22ba111b3401f87e799
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+749211366e7f4ac4d0406a552755f0ebe895a4b8
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 HEAD)
+exit code: 0
+stdout:
+27c90e39890fa631139aa7c1d6b014df54f79857 122be4f596f13b064672d22ba111b3401f87e799
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git show -s --format=%s HEAD)
+exit code: 0
+stdout:
+R11-T038 editor-generated message
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Editor marker, generated message, detached HEAD, parent, branch refs, and clean state verified.
+$ /Library/Developer/CommandLineTools/usr/bin/python3 work/R11-T038/check.py --omit-guide-command
+exit code: 1
+stdout:
+$ (cd <TMP>/repo && git init -b main)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/repo/.git/
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --local user.name 'Course Student')
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git config --local user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m A)
+exit code: 0
+stdout:
+[main (root-commit) eae0d25] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+eae0d25b11a688044bb3b342a8a2fb0078d793c0
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m B)
+exit code: 0
+stdout:
+[main 1738843] B
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+1738843c1c04442f81f80bd21bbf06eacc3cfd6c
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git branch topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git switch main)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Already on 'main'
+$ (cd <TMP>/repo && git add -- todo.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit -m C)
+exit code: 0
+stdout:
+[main f5f2e0a] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+f5f2e0a6c813883107465e95a0f4a9448eeb2871
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git switch --detach 1738843c1c04442f81f80bd21bbf06eacc3cfd6c)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+HEAD is now at 1738843 B
+$ (cd <TMP>/repo && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+f5f2e0a6c813883107465e95a0f4a9448eeb2871
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+1738843c1c04442f81f80bd21bbf06eacc3cfd6c
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+1738843c1c04442f81f80bd21bbf06eacc3cfd6c
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git symbolic-ref --quiet HEAD)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 eae0d25b11a688044bb3b342a8a2fb0078d793c0)
+exit code: 0
+stdout:
+eae0d25b11a688044bb3b342a8a2fb0078d793c0
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 1738843c1c04442f81f80bd21bbf06eacc3cfd6c)
+exit code: 0
+stdout:
+1738843c1c04442f81f80bd21bbf06eacc3cfd6c eae0d25b11a688044bb3b342a8a2fb0078d793c0
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 f5f2e0a6c813883107465e95a0f4a9448eeb2871)
+exit code: 0
+stdout:
+f5f2e0a6c813883107465e95a0f4a9448eeb2871 1738843c1c04442f81f80bd21bbf06eacc3cfd6c
+stderr:
+
+<empty>
+Fixture object IDs: A=eae0d25b11a688044bb3b342a8a2fb0078d793c0 B=1738843c1c04442f81f80bd21bbf06eacc3cfd6c C=f5f2e0a6c813883107465e95a0f4a9448eeb2871
+$ (cd <TMP>/repo && git add -- editor-test.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git commit)
+exit code: 0
+stdout:
+[detached HEAD f7918f0] R11-T038 editor-generated message
+ 1 file changed, 1 insertion(+)
+ create mode 100644 editor-test.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse HEAD)
+exit code: 0
+stdout:
+f7918f01c3f047db2425919114ab62622e481dd9
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git symbolic-ref --quiet HEAD)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+1738843c1c04442f81f80bd21bbf06eacc3cfd6c
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+f5f2e0a6c813883107465e95a0f4a9448eeb2871
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git rev-list --parents -n 1 HEAD)
+exit code: 0
+stdout:
+f7918f01c3f047db2425919114ab62622e481dd9 1738843c1c04442f81f80bd21bbf06eacc3cfd6c
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git show -s --format=%s HEAD)
+exit code: 0
+stdout:
+R11-T038 editor-generated message
+stderr:
+
+<empty>
+$ (cd <TMP>/repo && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Editor marker, generated message, detached HEAD, parent, branch refs, and clean state verified.
+$ (cd <TMP>/repo && git config --global --get core.editor)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+ASSERTION FAILED: decisive guide command missing: global core.editor must be literal $EDITOR
+stderr:
+
+<empty>
+PASS: omission mutation failed specifically at the decisive config assertion.
+PASS: guide editor configuration and omission mutation verified.
+
+Checker process exit code: 0

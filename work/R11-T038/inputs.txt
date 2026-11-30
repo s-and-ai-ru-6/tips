@@ -1,0 +1,18 @@
+Successful scenario:
+- Create a temporary repository on main with local author Course Student <student@example.invalid>.
+- Commit A creates notes.txt containing alpha plus a newline.
+- Commit B appends beta plus a newline; create topic at B.
+- Return to main; commit C creates todo.txt containing one plus a newline.
+- Keep topic at B, return to main for C, then detach HEAD at the dynamically captured B ID.
+- Use a temporary HOME, isolated GIT_CONFIG_GLOBAL, and GIT_CONFIG_NOSYSTEM=1.
+- Remove inherited GIT_* variables, unset inherited EDITOR and VISUAL, then set EDITOR to a deterministic executable in the temporary directory.
+- Run git config --global core.editor '$EDITOR' with the literal $EDITOR argument.
+- Stage a test file and run git commit without -m while detached at B; the deterministic editor writes the commit message and invocation marker.
+
+Omission mutation scenario:
+- Use a separate equivalent temporary repository, detach HEAD at B, and keep the same deterministic EDITOR fallback.
+- Deliberately omit git config --global core.editor '$EDITOR'.
+- Let git commit succeed through EDITOR fallback, then assert that isolated global core.editor must equal the literal $EDITOR.
+- The child checker must exit nonzero specifically with the decisive guide command assertion; the parent verifies that marker and exit status.
+
+Temporary repositories and config are cleaned up automatically. Object IDs are captured at runtime. No network or real user Git configuration is used.
