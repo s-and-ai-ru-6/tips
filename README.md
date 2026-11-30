@@ -718,6 +718,30 @@ git log --no-merges --stat --reverse master..
 git ls-files -t
 ```
 
+<details>
+<summary>Before you run it: what git ls-files -t needs</summary>
+
+Checklist:
+
+* **Inside a repository.** It needs an index to read. Outside a repository it stops with `fatal: not a git repository`.
+* **It reads the index (staging area), not the last commit.** A file you have `git add`ed shows up even before any commit exists. Untracked files are not listed, and a file removed with `git rm --cached` disappears even though it is still on disk.
+* **The current branch matters only through the index.** Switching branches fills the index from that branch, so the list changes with it.
+* **It is relative to where you stand.** Run from a subdirectory, it lists only that directory, with paths relative to it.
+* **No configuration is needed.** It works with empty global config.
+
+Tags: `H` is a normal tracked file, `S` is a skip-worktree file (`git update-index --skip-worktree`), and `M` marks an unmerged file during a conflict (one line per stage). `git ls-files -t -o` lists untracked files instead, tagged `?`. For scripts, Git's documentation recommends `git status --porcelain` over `-t`, and `git status --short` for reading by eye.
+
+Minimal setup:
+
+```sh
+git init -b main demo && cd demo
+printf 'alpha\n' > notes.txt
+git add notes.txt        # staging is enough, no commit needed
+git ls-files -t          # H notes.txt
+```
+
+</details>
+
 ### Show all untracked files
 ```sh
 git ls-files --others
