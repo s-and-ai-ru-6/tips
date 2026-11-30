@@ -1,0 +1,249 @@
+{
+  "task": "R11-T056",
+  "description": "Compare git stash clear and git stash drop",
+  "inputs": {
+    "initial_branch": "main",
+    "author_name": "Course Student",
+    "author_email": "student@example.invalid",
+    "commit_A": "notes.txt contains alpha\\n",
+    "commit_B": "append beta\\n to notes.txt",
+    "commit_C": "todo.txt contains one\\n",
+    "topic_branch": "points to commit B",
+    "stash_entries": 2,
+    "working_state_before_operation": "one staged edit and one unstaged edit"
+  },
+  "tool_versions": {
+    "python": "3.9.6",
+    "git": "git version 2.55.0"
+  },
+  "scenarios": {
+    "clear": {
+      "command": [
+        "git",
+        "stash",
+        "clear"
+      ],
+      "fixture": {
+        "commits": {
+          "A": "39948af7c4434689c860f961ca71b35a87ea836f",
+          "B": "f0e5d066455474e2d35ae38f873e294c0a063de8",
+          "C": "fd31f52180b3326d047275402fd442ed5d72f03f"
+        },
+        "topic_commit": "f0e5d066455474e2d35ae38f873e294c0a063de8",
+        "starting_stashes": [
+          "c138342c74161f6557aa371d79d6428295ec13aa On main: second saved change",
+          "733aa02d082af50b3f0519eb79f1bdc9eb677028 On main: first saved change"
+        ]
+      },
+      "before": {
+        "head": "fd31f52180b3326d047275402fd442ed5d72f03f",
+        "branch": "main",
+        "status": "M  notes.txt\n M todo.txt",
+        "staged_diff": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change",
+        "unstaged_diff": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change"
+      },
+      "expected": {
+        "clear": "no stash entries remain",
+        "drop": null,
+        "head_index_worktree": "unchanged"
+      },
+      "actual": {
+        "remaining_stashes": [],
+        "head": "fd31f52180b3326d047275402fd442ed5d72f03f",
+        "branch": "main",
+        "status": "M  notes.txt\n M todo.txt",
+        "staged_diff": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change",
+        "unstaged_diff": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change"
+      },
+      "checks": [
+        {
+          "check": "main branch points to commit C",
+          "passed": true,
+          "expected": "fd31f52180b3326d047275402fd442ed5d72f03f",
+          "actual": "fd31f52180b3326d047275402fd442ed5d72f03f"
+        },
+        {
+          "check": "topic branch points to commit B",
+          "passed": true,
+          "expected": "f0e5d066455474e2d35ae38f873e294c0a063de8",
+          "actual": "f0e5d066455474e2d35ae38f873e294c0a063de8"
+        },
+        {
+          "check": "fixture starts with two stash entries",
+          "passed": true,
+          "expected": 2,
+          "actual": 2
+        },
+        {
+          "check": "fixture has staged changes",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "check": "fixture has unstaged changes",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "check": "git stash clear removes every stash",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "current commit is unchanged",
+          "passed": true,
+          "expected": "fd31f52180b3326d047275402fd442ed5d72f03f",
+          "actual": "fd31f52180b3326d047275402fd442ed5d72f03f"
+        },
+        {
+          "check": "current branch is unchanged",
+          "passed": true,
+          "expected": "main",
+          "actual": "main"
+        },
+        {
+          "check": "staged index changes are unchanged",
+          "passed": true,
+          "expected": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change",
+          "actual": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change"
+        },
+        {
+          "check": "unstaged working-tree changes are unchanged",
+          "passed": true,
+          "expected": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change",
+          "actual": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change"
+        },
+        {
+          "check": "working-tree status is unchanged",
+          "passed": true,
+          "expected": "M  notes.txt\n M todo.txt",
+          "actual": "M  notes.txt\n M todo.txt"
+        }
+      ]
+    },
+    "drop": {
+      "command": [
+        "git",
+        "stash",
+        "drop",
+        "stash@{0}"
+      ],
+      "fixture": {
+        "commits": {
+          "A": "39948af7c4434689c860f961ca71b35a87ea836f",
+          "B": "f0e5d066455474e2d35ae38f873e294c0a063de8",
+          "C": "fd31f52180b3326d047275402fd442ed5d72f03f"
+        },
+        "topic_commit": "f0e5d066455474e2d35ae38f873e294c0a063de8",
+        "starting_stashes": [
+          "c138342c74161f6557aa371d79d6428295ec13aa On main: second saved change",
+          "733aa02d082af50b3f0519eb79f1bdc9eb677028 On main: first saved change"
+        ]
+      },
+      "before": {
+        "head": "fd31f52180b3326d047275402fd442ed5d72f03f",
+        "branch": "main",
+        "status": "M  notes.txt\n M todo.txt",
+        "staged_diff": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change",
+        "unstaged_diff": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change"
+      },
+      "expected": {
+        "clear": null,
+        "drop": "one stash entry remains; it is the previously older stash",
+        "head_index_worktree": "unchanged"
+      },
+      "actual": {
+        "remaining_stashes": [
+          "733aa02d082af50b3f0519eb79f1bdc9eb677028 On main: first saved change"
+        ],
+        "head": "fd31f52180b3326d047275402fd442ed5d72f03f",
+        "branch": "main",
+        "status": "M  notes.txt\n M todo.txt",
+        "staged_diff": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change",
+        "unstaged_diff": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change"
+      },
+      "checks": [
+        {
+          "check": "main branch points to commit C",
+          "passed": true,
+          "expected": "fd31f52180b3326d047275402fd442ed5d72f03f",
+          "actual": "fd31f52180b3326d047275402fd442ed5d72f03f"
+        },
+        {
+          "check": "topic branch points to commit B",
+          "passed": true,
+          "expected": "f0e5d066455474e2d35ae38f873e294c0a063de8",
+          "actual": "f0e5d066455474e2d35ae38f873e294c0a063de8"
+        },
+        {
+          "check": "fixture starts with two stash entries",
+          "passed": true,
+          "expected": 2,
+          "actual": 2
+        },
+        {
+          "check": "fixture has staged changes",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "check": "fixture has unstaged changes",
+          "passed": true,
+          "expected": true,
+          "actual": true
+        },
+        {
+          "check": "git stash drop removes only the selected stash",
+          "passed": true,
+          "expected": 1,
+          "actual": 1
+        },
+        {
+          "check": "the other stash remains unchanged",
+          "passed": true,
+          "expected": "733aa02d082af50b3f0519eb79f1bdc9eb677028",
+          "actual": "733aa02d082af50b3f0519eb79f1bdc9eb677028"
+        },
+        {
+          "check": "current commit is unchanged",
+          "passed": true,
+          "expected": "fd31f52180b3326d047275402fd442ed5d72f03f",
+          "actual": "fd31f52180b3326d047275402fd442ed5d72f03f"
+        },
+        {
+          "check": "current branch is unchanged",
+          "passed": true,
+          "expected": "main",
+          "actual": "main"
+        },
+        {
+          "check": "staged index changes are unchanged",
+          "passed": true,
+          "expected": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change",
+          "actual": "diff --git a/notes.txt b/notes.txt\nindex fbbee86..2377cb1 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,2 +1,3 @@\n alpha\n beta\n+staged working change"
+        },
+        {
+          "check": "unstaged working-tree changes are unchanged",
+          "passed": true,
+          "expected": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change",
+          "actual": "diff --git a/todo.txt b/todo.txt\nindex 5626abf..3c2bad2 100644\n--- a/todo.txt\n+++ b/todo.txt\n@@ -1 +1,2 @@\n one\n+unstaged working change"
+        },
+        {
+          "check": "working-tree status is unchanged",
+          "passed": true,
+          "expected": "M  notes.txt\n M todo.txt",
+          "actual": "M  notes.txt\n M todo.txt"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "passed": 23,
+    "total": 23,
+    "all_passed": true
+  }
+}

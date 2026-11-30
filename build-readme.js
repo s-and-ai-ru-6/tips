@@ -43,6 +43,23 @@ Object.keys(categories).sort().forEach(cat => {
                 content += `\`\`\`sh\n${alt}\n\`\`\`\n`;
             });
         }
+
+        if (tip.exercise) {
+            content += "\n**Exercise:**\n";
+            content += `- **Predict:** ${tip.exercise.prediction}\n`;
+            content += `- **Expected result:** ${tip.exercise.expected_result}\n`;
+            content += `- **Explanation:** ${tip.exercise.explanation}\n`;
+        }
+
+
+        if (tip.comparison) {
+            content += "\n| Command | Preconditions | Resulting commit/index/worktree state | Example |\n";
+            content += "|---|---|---|---|\n";
+
+            tip.comparison.forEach(row => {
+                content += `| ${row.command} | ${row.preconditions} | ${row.result} | \`${row.example}\` |\n`;
+            });
+        }
     });
 });
 

@@ -1,0 +1,10 @@
+Temporary Git repository
+Initial branch: main
+Author: Course Student
+Email: student@example.invalid
+Commit A: notes.txt contains alpha
+Commit B: notes.txt appends beta
+Topic branch: created at commit B
+Commit C: todo.txt contains one
+Remote: second local bare repository using file:// URL
+Command tested: git push origin HEAD

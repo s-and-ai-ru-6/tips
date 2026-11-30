@@ -1,0 +1,25 @@
+{
+    "expected": {
+        "remote_tag_after_delete": "absent",
+        "local_tag_after_delete": "present",
+        "main_branch_unchanged": true,
+        "topic_branch_unchanged": true,
+        "index_unchanged": true,
+        "worktree_unchanged": true
+    },
+    "actual": {
+        "remote_tag_before": "7f5788ce4c3f39b1a935b4cceca181d3267027cb",
+        "remote_tag_after": "absent",
+        "local_tag_before": "7f5788ce4c3f39b1a935b4cceca181d3267027cb",
+        "local_tag_after": "7f5788ce4c3f39b1a935b4cceca181d3267027cb",
+        "main_before": "7f5788ce4c3f39b1a935b4cceca181d3267027cb",
+        "main_after": "7f5788ce4c3f39b1a935b4cceca181d3267027cb",
+        "topic_before": "ab9a2a02a32f69b55acb33d368770520ceeed406",
+        "topic_after": "ab9a2a02a32f69b55acb33d368770520ceeed406",
+        "index_before": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "index_after": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "worktree_before": "",
+        "worktree_after": "",
+        "result": "PASS"
+    }
+}

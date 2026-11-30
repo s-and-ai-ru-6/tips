@@ -200,6 +200,7 @@ P.S: All these commands are tested on `git version 2.7.4 (Apple Git-66)`.
   * [Delete all stored stashes](#delete-all-stored-stashes)
   * [Stash only unstaged changes](#stash-only-unstaged-changes)
   * [Stash specific files](#stash-specific-files)
+  * [Demonstrate git stash push failure](#demonstrate-git-stash-push-failure)
   * [Show a diffstat summary of a stash](#show-a-diffstat-summary-of-a-stash)
 * [Submodules and Subtrees](#submodules-and-subtrees)
   * [Update all the submodules](#update-all-the-submodules)
@@ -257,6 +258,11 @@ git branch -dr <remote/branch>
 ```sh
 git push origin :refs/tags/<tag-name>
 ```
+
+**Exercise:**
+- **Predict:** Predict which remote and local refs change, and whether the index or working tree changes.
+- **Expected result:** The named tag is deleted from the remote. The local tag, branches, commits, index and working tree remain unchanged.
+- **Explanation:** The leading colon in git push origin :refs/tags/<tag-name> sends an empty source ref to the remote tag ref, deleting that remote tag.
 
 ### Undo local changes with the content in index(staging)
 ```sh
@@ -1347,6 +1353,11 @@ git stash clear
 git stash drop <stash@{n}>
 ```
 
+| Command | Preconditions | Resulting commit/index/worktree state | Example |
+|---|---|---|---|
+| git stash clear | Saved stash entries exist. No individual stash selection is required. | All stash entries are removed. HEAD, index and working tree remain unchanged. | `git stash clear` |
+| git stash drop 'stash@{0}' | The selected stash entry must exist. | Only the selected stash is removed. Other stash entries remain. HEAD, index and working tree remain unchanged. | `git stash drop 'stash@{0}'` |
+
 ### Stash only unstaged changes
 ```sh
 git stash push --keep-index
@@ -1355,6 +1366,11 @@ git stash push --keep-index
 ### Stash specific files
 ```sh
 git stash push -m '<message>' <file1> <file2>
+```
+
+### Demonstrate git stash push failure
+```sh
+git stash push --invalid-option
 ```
 
 ### Show a diffstat summary of a stash
