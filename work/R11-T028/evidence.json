@@ -1,0 +1,158 @@
+{
+  "task": "R11-T028",
+  "guide": "List unpushed git commits",
+  "command": "python3 work/R11-T028/check.py",
+  "guide_test": "python3 tests/guides/list_unpushed_commits.py",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.14.7",
+    "os": "Darwin"
+  },
+  "fixture": "main: A(notes.txt=alpha) - B(append beta) - C(todo.txt=one) pushed to a bare file:// origin, then D(plan.txt) unpushed; topic at B plus E(feature.txt), no upstream",
+  "commands": [
+    "git init -q -b main repo",
+    "git add notes.txt",
+    "git commit -q -m A: create notes.txt",
+    "git commit -q -am B: append beta",
+    "git add todo.txt",
+    "git commit -q -m C: add todo.txt",
+    "git branch topic HEAD~1",
+    "git init -q --bare -b main <tmp>/origin.git",
+    "git remote add origin file://<tmp>/origin.git",
+    "git push -q -u origin main",
+    "git add plan.txt",
+    "git commit -q -m D: add plan.txt",
+    "git rev-parse HEAD",
+    "git switch -q topic",
+    "git add feature.txt",
+    "git commit -q -m E: add feature.txt",
+    "git rev-parse HEAD",
+    "git switch -q main",
+    "git log --branches --not --remotes --format=%H",
+    "git log --format=%H @{u}..",
+    "git cherry -v",
+    "git switch -q topic",
+    "git log @{u}..",
+    "git switch -q main",
+    "git push -q",
+    "git log --branches --not --remotes --format=%H",
+    "git log --format=%H @{u}..",
+    "git cherry -v",
+    "git --version"
+  ],
+  "checks": [
+    {
+      "check": "log --branches --not --remotes lists D (main) and E (topic)",
+      "expected": [
+        "aab67a68c59cb8fb4269208b3d4cba4dc3054a9f",
+        "c65c0763ca484d172115e8735f631a6e5eca39a9"
+      ],
+      "actual": [
+        "aab67a68c59cb8fb4269208b3d4cba4dc3054a9f",
+        "c65c0763ca484d172115e8735f631a6e5eca39a9"
+      ],
+      "passed": true
+    },
+    {
+      "check": "log @{u}.. on main lists only D",
+      "expected": [
+        "c65c0763ca484d172115e8735f631a6e5eca39a9"
+      ],
+      "actual": [
+        "c65c0763ca484d172115e8735f631a6e5eca39a9"
+      ],
+      "passed": true
+    },
+    {
+      "check": "cherry -v on main marks D as not upstream",
+      "expected": [
+        "+ c65c0763ca484d172115e8735f631a6e5eca39a9 D: add plan.txt"
+      ],
+      "actual": [
+        "+ c65c0763ca484d172115e8735f631a6e5eca39a9 D: add plan.txt"
+      ],
+      "passed": true
+    },
+    {
+      "check": "log @{u}.. fails on a branch with no upstream",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "after push, log --branches --not --remotes lists only E",
+      "expected": [
+        "aab67a68c59cb8fb4269208b3d4cba4dc3054a9f"
+      ],
+      "actual": [
+        "aab67a68c59cb8fb4269208b3d4cba4dc3054a9f"
+      ],
+      "passed": true
+    },
+    {
+      "check": "after push, log @{u}.. on main is empty",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "check": "after push, cherry -v on main is empty",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "check": "guide test removed its temporary directory",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "check": "omitting --not --remotes makes at least one assertion fail",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "a failing git step raises instead of being ignored",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "the temporary directory is removed after a failure too",
+      "expected": [
+        1,
+        false
+      ],
+      "actual": [
+        1,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "check": "guide test exits 0 on the real commands",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "guide test exits non-zero with the decisive part omitted",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "guide test exits non-zero when a git step fails",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "mutation_failures": [
+    "log --branches --not --remotes lists D (main) and E (topic)",
+    "after push, log --branches --not --remotes lists only E"
+  ],
+  "passed": true
+}
