@@ -156,7 +156,36 @@
     {
         "title": "See commit history for just the current branch",
         "tip": "git cherry -v master",
-        "category": "Basic Operations"
+        "category": "Basic Operations",
+        "detailsTitle": "Exercise: predict what git cherry -v main outputs and leaves unchanged",
+        "details": [
+            "Pass your default branch name (`master` or `main`).",
+            "",
+            "**Setup.** `main` has commits `A`, `B`, and `C`. Branch `topic` starts at `B`, adds two commits `D` (`draft.txt`) and `E` (`patch.txt`), and then `E` is cherry-picked onto `main` as `E'` (a new commit hash with the same patch-id). You are checked out on `topic`.",
+            "",
+            "**Predict** before running `git cherry -v main`:",
+            "",
+            "1. Which commits appear in the output, and with what prefix (`+` vs `-`)?",
+            "2. Does `git cherry -v main` move `HEAD`, `refs/heads/topic`, or `refs/heads/main`?",
+            "3. Does it alter the index (`git write-tree`) or working-tree files (`todo.txt`, `draft.txt`, `patch.txt`)?",
+            "",
+            "**Run and check:**",
+            "",
+            "```sh",
+            "git cherry -v main          # + <sha-D> D: add draft.txt",
+            "                            # - <sha-E> E: add patch.txt",
+            "git rev-parse HEAD main topic",
+            "git status --short",
+            "```",
+            "",
+            "**Answers.**",
+            "",
+            "1. Only commits `D` and `E` appear: `D` gets `+` because its patch is not in `main`, while `E` gets `-` because commit `E'` on `main` already applies an equivalent patch. Shared commits `A` and `B` and `main`-only commit `C` are excluded.",
+            "2. No. `HEAD` remains attached to `refs/heads/topic` at `E`, and `refs/heads/main` remains at `E'`. Unlike `git cherry-pick`, `git cherry` is strictly read-only.",
+            "3. No. The index tree stays equal to `E^{tree}` and the working tree stays clean (keeping `notes.txt`, `draft.txt`, and `patch.txt`, with `todo.txt` still absent on `topic`).",
+            "",
+            "Verified in a temporary repository via `python3 work/R11-T050/check.py`."
+        ]
     },
     {
         "title": "Amend author.",

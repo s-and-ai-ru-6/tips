@@ -1,0 +1,161 @@
+{
+  "task": "R11-T050",
+  "command": "git cherry -v main",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.9.6"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "commits": {
+      "A": "c00042b4a76a549e061f5cdb177cb721aaac2f03",
+      "B": "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+      "C": "9d1e759172181307d4c90500ab728596eeb99022",
+      "D_on_topic": "35646042d0eb2572b7d149c0836ba07f83df4dbd",
+      "E_on_topic": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+      "E_prime_on_main": "df010246ee46d26690076201cff7dc773796e959"
+    },
+    "patch_ids": {
+      "E": "cbcdb90cd002428f4a51b7490384cf77fb848d68",
+      "E_prime": "cbcdb90cd002428f4a51b7490384cf77fb848d68"
+    }
+  },
+  "outputs": {
+    "at_B": [],
+    "before_cherry_pick": [
+      "+ 35646042d0eb2572b7d149c0836ba07f83df4dbd D: add draft.txt",
+      "+ 94f0beadef29b70f2dfde3c10e041618614a5a17 E: add patch.txt"
+    ],
+    "after_cherry_pick": [
+      "+ 35646042d0eb2572b7d149c0836ba07f83df4dbd D: add draft.txt",
+      "- 94f0beadef29b70f2dfde3c10e041618614a5a17 E: add patch.txt"
+    ]
+  },
+  "before_state": {
+    "head_ref": "refs/heads/topic",
+    "head_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+    "head_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+    "main_sha": "df010246ee46d26690076201cff7dc773796e959",
+    "topic_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+    "index_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+    "status_porcelain": [],
+    "tree_files": {
+      "draft.txt": "draft\n",
+      "notes.txt": "alpha\nbeta\n",
+      "patch.txt": "patch\n"
+    }
+  },
+  "after_state": {
+    "head_ref": "refs/heads/topic",
+    "head_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+    "head_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+    "main_sha": "df010246ee46d26690076201cff7dc773796e959",
+    "topic_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+    "index_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+    "status_porcelain": [],
+    "tree_files": {
+      "draft.txt": "draft\n",
+      "notes.txt": "alpha\nbeta\n",
+      "patch.txt": "patch\n"
+    }
+  },
+  "expected_vs_actual": {
+    "checks": [
+      {
+        "check": "at B (behind main), `git cherry -v main` prints nothing",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "check": "before cherry-pick, `git cherry -v main` shows + D and + E",
+        "expected": [
+          "+ 35646042d0eb2572b7d149c0836ba07f83df4dbd D: add draft.txt",
+          "+ 94f0beadef29b70f2dfde3c10e041618614a5a17 E: add patch.txt"
+        ],
+        "actual": [
+          "+ 35646042d0eb2572b7d149c0836ba07f83df4dbd D: add draft.txt",
+          "+ 94f0beadef29b70f2dfde3c10e041618614a5a17 E: add patch.txt"
+        ],
+        "passed": true
+      },
+      {
+        "check": "after cherry-picking E to main as E' (new SHA, same patch-id), `git cherry -v main` shows + D and - E",
+        "expected": [
+          true,
+          "cbcdb90cd002428f4a51b7490384cf77fb848d68",
+          [
+            "+ 35646042d0eb2572b7d149c0836ba07f83df4dbd D: add draft.txt",
+            "- 94f0beadef29b70f2dfde3c10e041618614a5a17 E: add patch.txt"
+          ]
+        ],
+        "actual": [
+          true,
+          "cbcdb90cd002428f4a51b7490384cf77fb848d68",
+          [
+            "+ 35646042d0eb2572b7d149c0836ba07f83df4dbd D: add draft.txt",
+            "- 94f0beadef29b70f2dfde3c10e041618614a5a17 E: add patch.txt"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "check": "git cherry -v main leaves HEAD, topic, main, index write-tree, and working tree unchanged",
+        "expected": [
+          {
+            "head_ref": "refs/heads/topic",
+            "head_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+            "head_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+            "main_sha": "df010246ee46d26690076201cff7dc773796e959",
+            "topic_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+            "index_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+            "status_porcelain": [],
+            "tree_files": {
+              "draft.txt": "draft\n",
+              "notes.txt": "alpha\nbeta\n",
+              "patch.txt": "patch\n"
+            }
+          },
+          "refs/heads/topic",
+          "94f0beadef29b70f2dfde3c10e041618614a5a17",
+          "df010246ee46d26690076201cff7dc773796e959",
+          "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+          [],
+          {
+            "draft.txt": "draft\n",
+            "notes.txt": "alpha\nbeta\n",
+            "patch.txt": "patch\n"
+          }
+        ],
+        "actual": [
+          {
+            "head_ref": "refs/heads/topic",
+            "head_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+            "head_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+            "main_sha": "df010246ee46d26690076201cff7dc773796e959",
+            "topic_sha": "94f0beadef29b70f2dfde3c10e041618614a5a17",
+            "index_tree": "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+            "status_porcelain": [],
+            "tree_files": {
+              "draft.txt": "draft\n",
+              "notes.txt": "alpha\nbeta\n",
+              "patch.txt": "patch\n"
+            }
+          },
+          "refs/heads/topic",
+          "94f0beadef29b70f2dfde3c10e041618614a5a17",
+          "df010246ee46d26690076201cff7dc773796e959",
+          "9c1f8fc8d94dbf7f5d14da03c7c342d8f7d920a7",
+          [],
+          {
+            "draft.txt": "draft\n",
+            "notes.txt": "alpha\nbeta\n",
+            "patch.txt": "patch\n"
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "passed": true
+}
