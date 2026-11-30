@@ -1081,6 +1081,9 @@
     {
         "title": "Stash only unstaged changes",
         "tip": "git stash push --keep-index",
+        "alternatives": [
+            "git stash push --keep-index -- \"release notes.txt\""
+        ],
         "category": "Stashing"
     },
     {

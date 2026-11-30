@@ -1351,6 +1351,10 @@ git stash drop <stash@{n}>
 ```sh
 git stash push --keep-index
 ```
+**Alternatives:**
+```sh
+git stash push --keep-index -- "release notes.txt"
+```
 
 ### Stash specific files
 ```sh

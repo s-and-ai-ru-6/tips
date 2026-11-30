@@ -1,0 +1,14 @@
+Task: verify path-specific and general `git stash push --keep-index` behavior.
+
+Every test repository is temporary and created outside the coursework repository. Setup uses commits A and B on main, creates topic at B, commits C on main, adds tracked test paths in setup commit D on main, and verifies topic remains at B. Test repositories have local author Course Student <student@example.invalid>, isolated HOME/global Git config, GIT_CONFIG_NOSYSTEM=1, and no inherited GIT_* environment variables.
+
+Scenarios:
+- A staged plus unstaged edit to `release notes.txt`, with an unrelated tracked edit and an untracked file; run the exact quoted path command.
+- Staged and unstaged changes under `sample data`, plus unrelated and untracked files; run the quoted directory path command.
+- Run a leading-dash filename without `--` and then with `--`.
+- Run a bare unquoted spaced path to confirm the shell splits it.
+- Run a quoted spaced path without `--` to confirm quotes alone preserve the path argument.
+- Run the primary no-path command with staged and unstaged tracked edits to inspect --keep-index semantics.
+- Stash a file named `topic` while a branch named topic exists.
+
+The checker only writes to its temporary repositories and temporary HOME directories. It does not configure or contact a remote.

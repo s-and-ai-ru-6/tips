@@ -1,0 +1,9 @@
+Expected behavior and assertions:
+- The quoted file path and quoted directory path create stashes for only matching tracked paths.
+- With --keep-index, staged content stays staged and present in the worktree; the stash patch can still include that staged content as well as unstaged content.
+- Unrelated tracked changes remain outside a path-scoped stash. Untracked files remain untracked and are omitted unless -u/--include-untracked is requested.
+- A leading-dash path is parsed as an option without -- (expected exit 129); it is accepted after --.
+- Shell quotes keep `release notes.txt` as one argument, even without `--`. A bare unquoted spaced path splits and fails in this fixture.
+- A file named `topic` is selected as a pathspec even when a branch named topic exists.
+- The no-path primary command stashes all unstaged tracked edits while retaining staged changes in the index.
+- Every successful subprocess exits 0; the two intentionally invalid command forms exit with their asserted non-zero codes. Any mismatch exits the checker non-zero.
