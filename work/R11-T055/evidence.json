@@ -1,0 +1,133 @@
+{
+  "task": "R11-T055",
+  "command": "git log --perl-regexp --author='^((?!Excluded Bot).*)$' -- \"release notes.txt\" \"sample data\"",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.9.6"
+  },
+  "inputs": {
+    "authors": [
+      "Course Student <student@example.invalid>",
+      "Excluded Bot <bot@example.invalid>"
+    ],
+    "paths": [
+      "release notes.txt",
+      "sample data",
+      "topic"
+    ],
+    "commits": {
+      "A": "c00042b4a76a549e061f5cdb177cb721aaac2f03",
+      "B": "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+      "C": "9d1e759172181307d4c90500ab728596eeb99022",
+      "D_excluded_bot": "6f3cea12f5401861362b802b1aa2f2696df9adb8",
+      "E": "f0d53252cc9c2d81758ad2fe89eae701152eba48",
+      "F": "6770dc38c93de11b95f2ca61c28c24a9a4c95205",
+      "G": "f9052a772561b794eba890ab9f74a844901c3524",
+      "H": "545d7bc77843dc0cc03e7e020785851ffb479c6a"
+    }
+  },
+  "error_messages": {
+    "unquoted_no_dash": "fatal: ambiguous argument 'release': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'",
+    "topic_ambiguity_no_dash": "fatal: ambiguous argument 'topic': both revision and filename\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'",
+    "deleted_spaced_path_no_dash": "fatal: ambiguous argument 'release notes.txt': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'"
+  },
+  "expected_vs_actual": {
+    "checks": [
+      {
+        "check": "quoted paths with `--` preserve spaces and exclude Excluded Bot (returns F, E only)",
+        "expected": [
+          "6770dc38c93de11b95f2ca61c28c24a9a4c95205",
+          "f0d53252cc9c2d81758ad2fe89eae701152eba48"
+        ],
+        "actual": [
+          "6770dc38c93de11b95f2ca61c28c24a9a4c95205",
+          "f0d53252cc9c2d81758ad2fe89eae701152eba48"
+        ],
+        "passed": true
+      },
+      {
+        "check": "unquoted space-containing path without `--` fails with ambiguous argument on 'release'",
+        "expected": [
+          true,
+          true
+        ],
+        "actual": [
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "check": "unquoted `release notes.txt` after `--` matches `notes.txt` instead of `release notes.txt`",
+        "expected": [
+          "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+          "c00042b4a76a549e061f5cdb177cb721aaac2f03"
+        ],
+        "actual": [
+          "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+          "c00042b4a76a549e061f5cdb177cb721aaac2f03"
+        ],
+        "passed": true
+      },
+      {
+        "check": "file `topic` vs branch `topic` triggers ambiguity error without `--` and resolves with `--`",
+        "expected": [
+          true,
+          true,
+          [
+            "f9052a772561b794eba890ab9f74a844901c3524"
+          ]
+        ],
+        "actual": [
+          true,
+          true,
+          [
+            "f9052a772561b794eba890ab9f74a844901c3524"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "check": "deleted `release notes.txt` fails without `--` and succeeds with `--` (returns H, E)",
+        "expected": [
+          true,
+          true,
+          [
+            "545d7bc77843dc0cc03e7e020785851ffb479c6a",
+            "f0d53252cc9c2d81758ad2fe89eae701152eba48"
+          ]
+        ],
+        "actual": [
+          true,
+          true,
+          [
+            "545d7bc77843dc0cc03e7e020785851ffb479c6a",
+            "f0d53252cc9c2d81758ad2fe89eae701152eba48"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "check": "git log leaves HEAD, branch refs, index tree, and worktree unchanged",
+        "expected": {
+          "head_ref": "refs/heads/main",
+          "head_sha": "6770dc38c93de11b95f2ca61c28c24a9a4c95205",
+          "main_sha": "6770dc38c93de11b95f2ca61c28c24a9a4c95205",
+          "topic_sha": "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+          "index_tree": "0a404e7a7f95727b9f4aca90b19fdc3fa5fa4d62",
+          "status_porcelain": []
+        },
+        "actual": {
+          "head_ref": "refs/heads/main",
+          "head_sha": "6770dc38c93de11b95f2ca61c28c24a9a4c95205",
+          "main_sha": "6770dc38c93de11b95f2ca61c28c24a9a4c95205",
+          "topic_sha": "d1bb82002aff1b442f8f13afb108df5aa3d0565f",
+          "index_tree": "0a404e7a7f95727b9f4aca90b19fdc3fa5fa4d62",
+          "status_porcelain": []
+        },
+        "passed": true
+      }
+    ]
+  },
+  "passed": true
+}

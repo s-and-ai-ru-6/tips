@@ -871,6 +871,27 @@ git log --since='FEB 1 2017' --until='FEB 14 2017'
 git log --perl-regexp --author='^((?!excluded-author-regex).*)$'
 ```
 
+<details>
+<summary>Quoting paths with spaces and avoiding revision vs filename ambiguity</summary>
+
+Keep single quotes around the `--author` regex so the shell does not expand `(?!...)` or `$`, quote paths containing spaces as single arguments (`"release notes.txt"`, `"sample data"`), and place `--` before the paths so Git never parses a path as a branch or commit revision.
+
+```sh
+# Filter out Excluded Bot and limit history to "release notes.txt" and "sample data":
+git log --perl-regexp --author='^((?!Excluded Bot).*)$' --oneline -- "release notes.txt" "sample data"
+# Output: lists only non-excluded commits touching those exact paths
+```
+
+What fails when quoting or `--` is omitted:
+
+* **Unquoted path with spaces:** `git log --perl-regexp --author='^((?!Excluded Bot).*)$' release notes.txt` (without quotes or `--`) splits into `release` and `notes.txt` and exits `128` with `fatal: ambiguous argument 'release': unknown revision or path not in the working tree.`; even after `--`, `release notes.txt` silently matches `notes.txt` instead of `"release notes.txt"`.
+* **Filename matching a branch/ref without `--`:** If a branch `topic` and a file `topic` both exist, `git log ... topic` exits `128` with `fatal: ambiguous argument 'topic': both revision and filename`.
+* **Deleted file without `--`:** Once `"release notes.txt"` is removed from the working tree, `git log ... "release notes.txt"` without `--` exits `128` (`fatal: ambiguous argument 'release notes.txt': unknown revision or path not in the working tree.`), whereas `-- "release notes.txt"` finds its full history.
+
+Verified in a temporary repository via `python3 work/R11-T055/check.py`.
+
+</details>
+
 ### View expanded details of changes in last commit
 ```sh
 git show
