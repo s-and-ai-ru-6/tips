@@ -460,6 +460,26 @@ git shortlog
 ```sh
 git push --force-with-lease <remote-name> <branch-name>
 ```
+**Precondition:** The local `topic` branch was checked out at commit B before a contributor advanced remote `topic` to G. A later `git fetch origin topic` updates `origin/topic` to G, but G has not been integrated into local `topic` (the local rewrite is E). Run each command in a separate, equivalent repository.
+
+| Workflow | Result | Observable state |
+| --- | --- | --- |
+| `git push --force-with-lease origin topic` | Succeeds after the fetch | Remote `refs/heads/topic` moves from G to E; G is no longer reachable from it. Local `topic` remains at E; index and worktree are clean. |
+| `git push --force-with-lease --force-if-includes origin topic` | Rejected after the fetch | Remote `refs/heads/topic` stays at G; local `topic` stays at E and is ahead/behind; index and worktree are clean. |
+
+`--force-with-lease` compares the remote ref with its expected value, normally the remote-tracking ref. With stale tracking at B, it rejects when the remote is G. A background fetch can update that implicit expectation to G and allow the overwrite. `--force-if-includes` rejects this fetched but unintegrated commit in this scenario; review and integrate remote work before retrying. This is not a guarantee for every workflow.
+
+**Reproducible example:** Keep `topic` checked out from before the collaborator's update. In each equivalent fixture, after the collaborator pushes G, fetch the remote ref. Run each push command in its own fixture; do not run the first and then the second in the same repository.
+
+```sh
+git fetch origin topic
+git push --force-with-lease origin topic
+```
+
+```sh
+git fetch origin topic
+git push --force-with-lease --force-if-includes origin topic
+```
 
 ### Number of commits in a branch
 ```sh

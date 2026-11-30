@@ -1,0 +1,1704 @@
+$ python3 work/R11-T036/check.py
+
+######## stale tracking ref: lease must reject ########
+$ (cd <TMP> && git init --bare --initial-branch=main <TMP>/stale-lease-bare)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/stale-lease-bare/
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git init -b main)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/stale-lease-seed/.git/
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git commit -m A)
+exit code: 0
+stdout:
+[main (root-commit) 927aee9] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+927aee973e306f2d42855626c3617150023c182f
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git commit -m B)
+exit code: 0
+stdout:
+[main ecfd09c] B
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+ecfd09c0a98afb8defc81759536d4ac3372acc86
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git branch topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git add -- todo.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git commit -m C)
+exit code: 0
+stdout:
+[main f60e3c1] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git remote add origin file://<TMP>/stale-lease-bare)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git push origin main topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/stale-lease-bare
+ * [new branch]      main -> main
+ * [new branch]      topic -> topic
+$ (cd <TMP> && git clone --branch topic file://<TMP>/stale-lease-bare <TMP>/stale-lease-worker)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Cloning into '<TMP>/stale-lease-worker'...
+$ (cd <TMP> && git clone --branch topic file://<TMP>/stale-lease-bare <TMP>/stale-lease-contributor)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Cloning into '<TMP>/stale-lease-contributor'...
+$ (cd <TMP>/stale-lease-worker && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-contributor && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-contributor && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git commit -m local rewritten topic E)
+exit code: 0
+stdout:
+[topic 1a6693c] local rewritten topic E
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-contributor && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-contributor && git commit -m contributor update G)
+exit code: 0
+stdout:
+[topic 52340a3] contributor update G
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-contributor && git rev-parse HEAD)
+exit code: 0
+stdout:
+52340a314b082bf1350a518413054fe6cc965f53
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-contributor && git push origin topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/stale-lease-bare
+   ecfd09c..52340a3  topic -> topic
+$ (cd <TMP>/stale-lease-seed && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+ecfd09c0a98afb8defc81759536d4ac3372acc86
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-seed && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+ecfd09c0a98afb8defc81759536d4ac3372acc86
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+52340a314b082bf1350a518413054fe6cc965f53
+stderr:
+
+<empty>
+Fixture object IDs: A=927aee973e306f2d42855626c3617150023c182f B=ecfd09c0a98afb8defc81759536d4ac3372acc86 C=f60e3c151aecf818d9fcbf8f1cd67311299c8a87 E=1a6693c5e75d41e6c2963c1ef389537dd18c55c5 G=52340a314b082bf1350a518413054fe6cc965f53
+=== before push ===
+All local refs:
+$ (cd <TMP>/stale-lease-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+refs/remotes/origin/HEAD f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+refs/remotes/origin/main f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+refs/remotes/origin/topic ecfd09c0a98afb8defc81759536d4ac3372acc86
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+ecfd09c0a98afb8defc81759536d4ac3372acc86
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic [ahead 1]
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/stale-lease-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+refs/heads/topic 52340a314b082bf1350a518413054fe6cc965f53
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+52340a314b082bf1350a518413054fe6cc965f53
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git merge-base --is-ancestor 52340a314b082bf1350a518413054fe6cc965f53 refs/heads/topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=1a6693c5e75d41e6c2963c1ef389537dd18c55c5 symbolic_HEAD=refs/heads/topic local_topic=1a6693c5e75d41e6c2963c1ef389537dd18c55c5 origin_topic=ecfd09c0a98afb8defc81759536d4ac3372acc86 remote_topic=52340a314b082bf1350a518413054fe6cc965f53 remote_main=f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+Snapshot status: ## topic...origin/topic [ahead 1]
+Index/worktree clean: True
+$ (cd <TMP>/stale-lease-worker && git push --force-with-lease origin topic)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/stale-lease-bare
+ ! [rejected]        topic -> topic (stale info)
+error: failed to push some refs to 'file://<TMP>/stale-lease-bare'
+=== after rejected push ===
+All local refs:
+$ (cd <TMP>/stale-lease-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+refs/remotes/origin/HEAD f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+refs/remotes/origin/main f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+refs/remotes/origin/topic ecfd09c0a98afb8defc81759536d4ac3372acc86
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+1a6693c5e75d41e6c2963c1ef389537dd18c55c5
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+ecfd09c0a98afb8defc81759536d4ac3372acc86
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic [ahead 1]
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/stale-lease-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+refs/heads/topic 52340a314b082bf1350a518413054fe6cc965f53
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+52340a314b082bf1350a518413054fe6cc965f53
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+stderr:
+
+<empty>
+$ (cd <TMP>/stale-lease-bare && git merge-base --is-ancestor 52340a314b082bf1350a518413054fe6cc965f53 refs/heads/topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=1a6693c5e75d41e6c2963c1ef389537dd18c55c5 symbolic_HEAD=refs/heads/topic local_topic=1a6693c5e75d41e6c2963c1ef389537dd18c55c5 origin_topic=ecfd09c0a98afb8defc81759536d4ac3372acc86 remote_topic=52340a314b082bf1350a518413054fe6cc965f53 remote_main=f60e3c151aecf818d9fcbf8f1cd67311299c8a87
+Snapshot status: ## topic...origin/topic [ahead 1]
+Index/worktree clean: True
+
+######## implicit lease after fetch: demonstrate overwrite ########
+$ (cd <TMP> && git init --bare --initial-branch=main <TMP>/lease-after-fetch-bare)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/lease-after-fetch-bare/
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git init -b main)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/lease-after-fetch-seed/.git/
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git commit -m A)
+exit code: 0
+stdout:
+[main (root-commit) 606aff5] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+606aff5f005247e7ab1490bdea28f45240e5b638
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git commit -m B)
+exit code: 0
+stdout:
+[main bf9f1ea] B
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+bf9f1ea377278274698a486543f675ec6bfc51a5
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git branch topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git add -- todo.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git commit -m C)
+exit code: 0
+stdout:
+[main a86a96a] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+a86a96ace8f553b896efc4b8e3281f122f3db3a0
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git remote add origin file://<TMP>/lease-after-fetch-bare)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git push origin main topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/lease-after-fetch-bare
+ * [new branch]      main -> main
+ * [new branch]      topic -> topic
+$ (cd <TMP> && git clone --branch topic file://<TMP>/lease-after-fetch-bare <TMP>/lease-after-fetch-worker)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Cloning into '<TMP>/lease-after-fetch-worker'...
+$ (cd <TMP> && git clone --branch topic file://<TMP>/lease-after-fetch-bare <TMP>/lease-after-fetch-contributor)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Cloning into '<TMP>/lease-after-fetch-contributor'...
+$ (cd <TMP>/lease-after-fetch-worker && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-contributor && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-contributor && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git commit -m local rewritten topic E)
+exit code: 0
+stdout:
+[topic 9e05be4] local rewritten topic E
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-contributor && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-contributor && git commit -m contributor update G)
+exit code: 0
+stdout:
+[topic 2b0c946] contributor update G
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-contributor && git rev-parse HEAD)
+exit code: 0
+stdout:
+2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-contributor && git push origin topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/lease-after-fetch-bare
+   bf9f1ea..2b0c946  topic -> topic
+$ (cd <TMP>/lease-after-fetch-seed && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+bf9f1ea377278274698a486543f675ec6bfc51a5
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-seed && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+a86a96ace8f553b896efc4b8e3281f122f3db3a0
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+a86a96ace8f553b896efc4b8e3281f122f3db3a0
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+bf9f1ea377278274698a486543f675ec6bfc51a5
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+Fixture object IDs: A=606aff5f005247e7ab1490bdea28f45240e5b638 B=bf9f1ea377278274698a486543f675ec6bfc51a5 C=a86a96ace8f553b896efc4b8e3281f122f3db3a0 E=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a G=2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+=== before fetch ===
+All local refs:
+$ (cd <TMP>/lease-after-fetch-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+refs/remotes/origin/HEAD a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/remotes/origin/main a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/remotes/origin/topic bf9f1ea377278274698a486543f675ec6bfc51a5
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+bf9f1ea377278274698a486543f675ec6bfc51a5
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic [ahead 1]
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/lease-after-fetch-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/heads/topic 2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+a86a96ace8f553b896efc4b8e3281f122f3db3a0
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git merge-base --is-ancestor 2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c refs/heads/topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a symbolic_HEAD=refs/heads/topic local_topic=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a origin_topic=bf9f1ea377278274698a486543f675ec6bfc51a5 remote_topic=2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c remote_main=a86a96ace8f553b896efc4b8e3281f122f3db3a0
+Snapshot status: ## topic...origin/topic [ahead 1]
+Index/worktree clean: True
+$ (cd <TMP>/lease-after-fetch-worker && git fetch origin topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+From file://<TMP>/lease-after-fetch-bare
+ * branch            topic      -> FETCH_HEAD
+   bf9f1ea..2b0c946  topic      -> origin/topic
+=== after fetch, before push ===
+All local refs:
+$ (cd <TMP>/lease-after-fetch-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+refs/remotes/origin/HEAD a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/remotes/origin/main a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/remotes/origin/topic 2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic [ahead 1, behind 1]
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/lease-after-fetch-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/heads/topic 2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+a86a96ace8f553b896efc4b8e3281f122f3db3a0
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git merge-base --is-ancestor 2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c refs/heads/topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a symbolic_HEAD=refs/heads/topic local_topic=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a origin_topic=2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c remote_topic=2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c remote_main=a86a96ace8f553b896efc4b8e3281f122f3db3a0
+Snapshot status: ## topic...origin/topic [ahead 1, behind 1]
+Index/worktree clean: True
+$ (cd <TMP>/lease-after-fetch-worker && git push --force-with-lease origin topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/lease-after-fetch-bare
+ + 2b0c946...9e05be4 topic -> topic (forced update)
+=== after accepted push ===
+All local refs:
+$ (cd <TMP>/lease-after-fetch-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+refs/remotes/origin/HEAD a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/remotes/origin/main a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/remotes/origin/topic 9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/lease-after-fetch-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main a86a96ace8f553b896efc4b8e3281f122f3db3a0
+refs/heads/topic 9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+9e05be44568a0fce72ac9f57b886fdb0c04f2e1a
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+a86a96ace8f553b896efc4b8e3281f122f3db3a0
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-after-fetch-bare && git merge-base --is-ancestor 2b0c946f58bb4e725f3c8dc1acdf9e25d6bbe49c refs/heads/topic)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a symbolic_HEAD=refs/heads/topic local_topic=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a origin_topic=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a remote_topic=9e05be44568a0fce72ac9f57b886fdb0c04f2e1a remote_main=a86a96ace8f553b896efc4b8e3281f122f3db3a0
+Snapshot status: ## topic...origin/topic
+Index/worktree clean: True
+
+######## force-if-includes after fetch: reject and preserve G ########
+$ (cd <TMP> && git init --bare --initial-branch=main <TMP>/lease-includes-bare)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/lease-includes-bare/
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git init -b main)
+exit code: 0
+stdout:
+Initialized empty Git repository in <TMP>/lease-includes-seed/.git/
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git commit -m A)
+exit code: 0
+stdout:
+[main (root-commit) 606aff5] A
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+606aff5f005247e7ab1490bdea28f45240e5b638
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git commit -m B)
+exit code: 0
+stdout:
+[main f8a9861] B
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+f8a98611b8a1fa3221e4b45b0a82a6d4396c015f
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git branch topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git add -- todo.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git commit -m C)
+exit code: 0
+stdout:
+[main 46e8c24] C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 todo.txt
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git rev-parse HEAD)
+exit code: 0
+stdout:
+46e8c24250080129f08ad436842a2640e35229ed
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git remote add origin file://<TMP>/lease-includes-bare)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git push origin main topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/lease-includes-bare
+ * [new branch]      main -> main
+ * [new branch]      topic -> topic
+$ (cd <TMP> && git clone --branch topic file://<TMP>/lease-includes-bare <TMP>/lease-includes-worker)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Cloning into '<TMP>/lease-includes-worker'...
+$ (cd <TMP> && git clone --branch topic file://<TMP>/lease-includes-bare <TMP>/lease-includes-contributor)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+Cloning into '<TMP>/lease-includes-contributor'...
+$ (cd <TMP>/lease-includes-worker && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-contributor && git config user.name Course Student)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-contributor && git config user.email student@example.invalid)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git commit -m local rewritten topic E)
+exit code: 0
+stdout:
+[topic 9259e9c] local rewritten topic E
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-contributor && git add -- notes.txt)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-contributor && git commit -m contributor update G)
+exit code: 0
+stdout:
+[topic d0889f2] contributor update G
+ 1 file changed, 1 insertion(+)
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-contributor && git rev-parse HEAD)
+exit code: 0
+stdout:
+d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-contributor && git push origin topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/lease-includes-bare
+   f8a9861..d0889f2  topic -> topic
+$ (cd <TMP>/lease-includes-seed && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+f8a98611b8a1fa3221e4b45b0a82a6d4396c015f
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-seed && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+46e8c24250080129f08ad436842a2640e35229ed
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+46e8c24250080129f08ad436842a2640e35229ed
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+f8a98611b8a1fa3221e4b45b0a82a6d4396c015f
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+Fixture object IDs: A=606aff5f005247e7ab1490bdea28f45240e5b638 B=f8a98611b8a1fa3221e4b45b0a82a6d4396c015f C=46e8c24250080129f08ad436842a2640e35229ed E=9259e9c551b89f66ae88800eeb15c0f60b73aedc G=d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+=== before fetch ===
+All local refs:
+$ (cd <TMP>/lease-includes-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 9259e9c551b89f66ae88800eeb15c0f60b73aedc
+refs/remotes/origin/HEAD 46e8c24250080129f08ad436842a2640e35229ed
+refs/remotes/origin/main 46e8c24250080129f08ad436842a2640e35229ed
+refs/remotes/origin/topic f8a98611b8a1fa3221e4b45b0a82a6d4396c015f
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+f8a98611b8a1fa3221e4b45b0a82a6d4396c015f
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic [ahead 1]
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/lease-includes-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main 46e8c24250080129f08ad436842a2640e35229ed
+refs/heads/topic d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+46e8c24250080129f08ad436842a2640e35229ed
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git merge-base --is-ancestor d0889f2b3157f01ce09f88f0ec06a4267ab3894c refs/heads/topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=9259e9c551b89f66ae88800eeb15c0f60b73aedc symbolic_HEAD=refs/heads/topic local_topic=9259e9c551b89f66ae88800eeb15c0f60b73aedc origin_topic=f8a98611b8a1fa3221e4b45b0a82a6d4396c015f remote_topic=d0889f2b3157f01ce09f88f0ec06a4267ab3894c remote_main=46e8c24250080129f08ad436842a2640e35229ed
+Snapshot status: ## topic...origin/topic [ahead 1]
+Index/worktree clean: True
+$ (cd <TMP>/lease-includes-worker && git fetch origin topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+From file://<TMP>/lease-includes-bare
+ * branch            topic      -> FETCH_HEAD
+   f8a9861..d0889f2  topic      -> origin/topic
+=== after fetch, before push ===
+All local refs:
+$ (cd <TMP>/lease-includes-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 9259e9c551b89f66ae88800eeb15c0f60b73aedc
+refs/remotes/origin/HEAD 46e8c24250080129f08ad436842a2640e35229ed
+refs/remotes/origin/main 46e8c24250080129f08ad436842a2640e35229ed
+refs/remotes/origin/topic d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic [ahead 1, behind 1]
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/lease-includes-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main 46e8c24250080129f08ad436842a2640e35229ed
+refs/heads/topic d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+46e8c24250080129f08ad436842a2640e35229ed
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git merge-base --is-ancestor d0889f2b3157f01ce09f88f0ec06a4267ab3894c refs/heads/topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=9259e9c551b89f66ae88800eeb15c0f60b73aedc symbolic_HEAD=refs/heads/topic local_topic=9259e9c551b89f66ae88800eeb15c0f60b73aedc origin_topic=d0889f2b3157f01ce09f88f0ec06a4267ab3894c remote_topic=d0889f2b3157f01ce09f88f0ec06a4267ab3894c remote_main=46e8c24250080129f08ad436842a2640e35229ed
+Snapshot status: ## topic...origin/topic [ahead 1, behind 1]
+Index/worktree clean: True
+$ (cd <TMP>/lease-includes-worker && git push --force-with-lease --force-if-includes origin topic)
+exit code: 1
+stdout:
+
+<empty>
+stderr:
+To file://<TMP>/lease-includes-bare
+ ! [rejected]        topic -> topic (remote ref updated since checkout)
+error: failed to push some refs to 'file://<TMP>/lease-includes-bare'
+hint: Updates were rejected because the tip of the remote-tracking branch has
+hint: been updated since the last checkout. If you want to integrate the
+hint: remote changes, use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+=== after rejected push ===
+All local refs:
+$ (cd <TMP>/lease-includes-worker && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/topic 9259e9c551b89f66ae88800eeb15c0f60b73aedc
+refs/remotes/origin/HEAD 46e8c24250080129f08ad436842a2640e35229ed
+refs/remotes/origin/main 46e8c24250080129f08ad436842a2640e35229ed
+refs/remotes/origin/topic d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse HEAD)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git symbolic-ref HEAD)
+exit code: 0
+stdout:
+refs/heads/topic
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+9259e9c551b89f66ae88800eeb15c0f60b73aedc
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git rev-parse refs/remotes/origin/topic)
+exit code: 0
+stdout:
+d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git status --short --branch)
+exit code: 0
+stdout:
+## topic...origin/topic [ahead 1, behind 1]
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git status --porcelain)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git diff --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-worker && git diff --cached --exit-code)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+All remote refs:
+$ (cd <TMP>/lease-includes-bare && git for-each-ref --format=%(refname) %(objectname))
+exit code: 0
+stdout:
+refs/heads/main 46e8c24250080129f08ad436842a2640e35229ed
+refs/heads/topic d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/topic)
+exit code: 0
+stdout:
+d0889f2b3157f01ce09f88f0ec06a4267ab3894c
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git rev-parse refs/heads/main)
+exit code: 0
+stdout:
+46e8c24250080129f08ad436842a2640e35229ed
+stderr:
+
+<empty>
+$ (cd <TMP>/lease-includes-bare && git merge-base --is-ancestor d0889f2b3157f01ce09f88f0ec06a4267ab3894c refs/heads/topic)
+exit code: 0
+stdout:
+
+<empty>
+stderr:
+
+<empty>
+Snapshot refs: HEAD=9259e9c551b89f66ae88800eeb15c0f60b73aedc symbolic_HEAD=refs/heads/topic local_topic=9259e9c551b89f66ae88800eeb15c0f60b73aedc origin_topic=d0889f2b3157f01ce09f88f0ec06a4267ab3894c remote_topic=d0889f2b3157f01ce09f88f0ec06a4267ab3894c remote_main=46e8c24250080129f08ad436842a2640e35229ed
+Snapshot status: ## topic...origin/topic [ahead 1, behind 1]
+Index/worktree clean: True
+PASS: lease, fetch, force-if-includes, ancestry, refs, and clean-state checks passed
+exit code: 0

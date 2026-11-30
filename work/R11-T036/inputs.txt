@@ -1,0 +1,17 @@
+Task: compare the implicit `git push --force-with-lease` behavior with `--force-if-includes` when a fetched remote update has not been integrated.
+
+Each scenario uses an equivalent temporary fixture outside the coursework repository:
+- Initialize `main` and set the local author to Course Student <student@example.invalid>.
+- Commit A creates `notes.txt` containing `alpha\n`.
+- Commit B appends `beta\n`; create branch `topic` at B.
+- Commit C on `main` adds `todo.txt` containing `one\n`.
+- Push only `main` and `topic` to a local bare repository through a `file://` URL.
+- Clone `topic` into a worker and a contributor repository. The worker creates local rewrite E from B. The contributor creates G from B and pushes G to remote `topic`.
+- Verify the worker still has `origin/topic` at B while remote `topic` is at G.
+
+Scenarios checked:
+1. With stale tracking at B, run `git push --force-with-lease origin topic`.
+2. In an equivalent fixture, fetch G after `topic` was checked out, then run `git push --force-with-lease origin topic`.
+3. In another equivalent fixture, fetch G after checkout, then run `git push --force-with-lease --force-if-includes origin topic`.
+
+The checker removes inherited `GIT_*` variables, sets an isolated HOME and global Git config, and sets `GIT_CONFIG_NOSYSTEM=1`. It checks every subprocess result, captures full object IDs dynamically, and writes test repositories only under a temporary directory. Paths under that temporary root are redacted as `<TMP>` in its output.

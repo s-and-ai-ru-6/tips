@@ -1,0 +1,8 @@
+Expected checks:
+- Every fixture starts with `main` at C and `topic` at B; the worker is checked out on `topic` at B before it creates E.
+- After the contributor pushes G, the worker's local `origin/topic` remains at B while remote `refs/heads/topic` is G.
+- With stale tracking, `git push --force-with-lease origin topic` exits 1, leaves remote `topic` at G, and leaves G reachable from that remote ref.
+- After fetch updates `origin/topic` to G, the implicit `git push --force-with-lease origin topic` can exit 0 and move remote `topic` to E; G is no longer reachable from that ref.
+- After the same fetch, `git push --force-with-lease --force-if-includes origin topic` exits 1 in this fixture and leaves remote `topic` at G, reachable from that ref.
+- For all tested pushes, local `topic` and HEAD remain at E, HEAD remains symbolic to `refs/heads/topic`, remote `main` remains at C, and index/worktree remain clean.
+- All assertions use dynamically captured full object IDs. A command or assertion mismatch exits the checker non-zero.

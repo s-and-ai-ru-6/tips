@@ -43,6 +43,9 @@ Object.keys(categories).sort().forEach(cat => {
                 content += `\`\`\`sh\n${alt}\n\`\`\`\n`;
             });
         }
+        if (tip.comparison) {
+            content += `${tip.comparison}\n`;
+        }
     });
 });
 
