@@ -1,0 +1,5 @@
+Commit A: notes.txt contains alpha\n
+Commit B: notes.txt appends beta\n
+Commit C: todo.txt contains one\n
+Branch topic is created at commit B.
+Git grep command: git grep --heading --line-number PATTERN
