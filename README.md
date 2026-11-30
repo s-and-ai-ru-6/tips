@@ -665,6 +665,30 @@ git help -g
 git log -S'<a term in the source>'
 ```
 
+<details>
+<summary>Before and after: what git log -S'' inspects and leaves unchanged</summary>
+
+`git log -S'<term>'` (pickaxe search) walks committed history reachable from `HEAD` and prints commits whose patch adds or removes occurrences of `<term>`. It is read-only: it never reads uncommitted index/working-tree edits and changes no refs, commits, staged files or working-tree files.
+
+Example: `main` has commits `A` (creates `notes.txt` with `alpha`), `B` (appends `beta`), and `C` (adds `todo.txt` with `one`); `topic` points to `B`; `todo.txt` has a staged edit (`gamma`) in the index; and `notes.txt` has an unstaged edit (`delta`) in the working tree.
+
+```text
+               before                         after git log -S'beta'
+HEAD           -> refs/heads/main             -> refs/heads/main             (unchanged)
+branch refs    main=C  topic=B                main=C  topic=B                (unchanged)
+commits        A <- B <- C                    A <- B <- C                    (unchanged; matches only B)
+index          notes.txt (at C)               notes.txt (at C)               (unchanged)
+               todo.txt  (staged: gamma)      todo.txt  (staged: gamma)      (unchanged; -S'gamma' -> none)
+working tree   notes.txt (unstaged: delta)    notes.txt (unstaged: delta)    (unchanged; -S'delta' -> none)
+               todo.txt  (staged: gamma)      todo.txt  (staged: gamma)      (unchanged)
+```
+
+* `git log -S'alpha' --format=%H` returns only `A`; `git log -S'beta' --format=%H` returns only `B` (not `C`, where the occurrence count of `beta` did not change).
+* `git log -S'gamma' --format=%H` and `git log -S'delta' --format=%H` return nothing because staged and unstaged edits are not committed.
+* Verified with `python3 work/R11-T052/check.py` via `git rev-parse`, `git write-tree`, `git rev-list`, and `git status --porcelain` before and after running `git log -S`.
+
+</details>
+
 ### Show changes over time for specific file
 ```sh
 git log -p <file_name>

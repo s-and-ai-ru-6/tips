@@ -1,0 +1,189 @@
+{
+  "task": "R11-T052",
+  "command": "git log -S'<term>' --format=%H",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.9.6"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "commits": {
+      "A": "4aeabfab41f126da05d75c63c1d8737c92bdf7c7",
+      "B": "bd1174951509c5d0658990bd2ff1b5e4c1bd9367",
+      "C": "76acc6a1e49525ee690b743116a539684014c1ce"
+    },
+    "branches": {
+      "main": "76acc6a1e49525ee690b743116a539684014c1ce",
+      "topic": "bd1174951509c5d0658990bd2ff1b5e4c1bd9367"
+    },
+    "staged_edit": {
+      "todo.txt": "one\ngamma\n"
+    },
+    "unstaged_edit": {
+      "notes.txt": "alpha\nbeta\ndelta\n"
+    }
+  },
+  "expected_vs_actual": {
+    "checks": [
+      {
+        "check": "git log -S'alpha' matches only commit A",
+        "expected": [
+          "4aeabfab41f126da05d75c63c1d8737c92bdf7c7"
+        ],
+        "actual": [
+          "4aeabfab41f126da05d75c63c1d8737c92bdf7c7"
+        ],
+        "passed": true
+      },
+      {
+        "check": "git log -S'beta' matches only commit B (not C)",
+        "expected": [
+          "bd1174951509c5d0658990bd2ff1b5e4c1bd9367"
+        ],
+        "actual": [
+          "bd1174951509c5d0658990bd2ff1b5e4c1bd9367"
+        ],
+        "passed": true
+      },
+      {
+        "check": "git log -S'gamma' ignores staged-only change in index",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "check": "git log -S'delta' ignores unstaged working-tree edit",
+        "expected": [],
+        "actual": [],
+        "passed": true
+      },
+      {
+        "check": "HEAD ref and commit remain at refs/heads/main (C)",
+        "expected": [
+          "refs/heads/main",
+          "76acc6a1e49525ee690b743116a539684014c1ce"
+        ],
+        "actual": [
+          "refs/heads/main",
+          "76acc6a1e49525ee690b743116a539684014c1ce"
+        ],
+        "passed": true
+      },
+      {
+        "check": "branch refs main=C and topic=B remain unchanged",
+        "expected": [
+          "76acc6a1e49525ee690b743116a539684014c1ce",
+          "bd1174951509c5d0658990bd2ff1b5e4c1bd9367",
+          true
+        ],
+        "actual": [
+          "76acc6a1e49525ee690b743116a539684014c1ce",
+          "bd1174951509c5d0658990bd2ff1b5e4c1bd9367",
+          true
+        ],
+        "passed": true
+      },
+      {
+        "check": "commit ancestry and count (3) remain unchanged",
+        "expected": [
+          3,
+          true
+        ],
+        "actual": [
+          3,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "check": "index write-tree differs from HEAD^{tree} and stays unchanged",
+        "expected": [
+          true,
+          true,
+          [
+            "todo.txt"
+          ]
+        ],
+        "actual": [
+          true,
+          true,
+          [
+            "todo.txt"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "check": "working tree status and file contents remain unchanged",
+        "expected": [
+          [
+            " M notes.txt",
+            "M  todo.txt"
+          ],
+          {
+            "notes.txt": "alpha\nbeta\ndelta\n",
+            "todo.txt": "one\ngamma\n"
+          }
+        ],
+        "actual": [
+          [
+            " M notes.txt",
+            "M  todo.txt"
+          ],
+          {
+            "notes.txt": "alpha\nbeta\ndelta\n",
+            "todo.txt": "one\ngamma\n"
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "before_state": {
+    "head_ref": "refs/heads/main",
+    "head_sha": "76acc6a1e49525ee690b743116a539684014c1ce",
+    "head_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "main_sha": "76acc6a1e49525ee690b743116a539684014c1ce",
+    "topic_sha": "bd1174951509c5d0658990bd2ff1b5e4c1bd9367",
+    "commit_count_all": 3,
+    "index_tree": "96c7bfe49278d272dcc2f9d464e7cf616ab0086b",
+    "staged_files": [
+      "todo.txt"
+    ],
+    "unstaged_files": [
+      "notes.txt"
+    ],
+    "status_porcelain": [
+      " M notes.txt",
+      "M  todo.txt"
+    ],
+    "tree_files": {
+      "notes.txt": "alpha\nbeta\ndelta\n",
+      "todo.txt": "one\ngamma\n"
+    }
+  },
+  "after_state": {
+    "head_ref": "refs/heads/main",
+    "head_sha": "76acc6a1e49525ee690b743116a539684014c1ce",
+    "head_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "main_sha": "76acc6a1e49525ee690b743116a539684014c1ce",
+    "topic_sha": "bd1174951509c5d0658990bd2ff1b5e4c1bd9367",
+    "commit_count_all": 3,
+    "index_tree": "96c7bfe49278d272dcc2f9d464e7cf616ab0086b",
+    "staged_files": [
+      "todo.txt"
+    ],
+    "unstaged_files": [
+      "notes.txt"
+    ],
+    "status_porcelain": [
+      " M notes.txt",
+      "M  todo.txt"
+    ],
+    "tree_files": {
+      "notes.txt": "alpha\nbeta\ndelta\n",
+      "todo.txt": "one\ngamma\n"
+    }
+  },
+  "passed": true
+}
