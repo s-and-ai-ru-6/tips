@@ -1,0 +1,20 @@
+{
+    "commit_ids": {
+        "A": "7a4e7746bf604d6c8147cab519321b895d1748a1",
+        "B": "2dabfc6cecc2c8e034717c83472e92cfd7431c6d",
+        "C": "5db9921403990b430a05afa6d0269af0030cd35d"
+    },
+    "main_head": "5db9921403990b430a05afa6d0269af0030cd35d",
+    "topic_head": "2dabfc6cecc2c8e034717c83472e92cfd7431c6d",
+    "main_grep_beta": "notes.txt\n2:beta",
+    "main_grep_one": "todo.txt\n1:one",
+    "topic_grep_one": "No match",
+    "result": "PASS",
+    "expected": {
+        "main_branch": "Commit C",
+        "topic_branch": "Commit B",
+        "main_grep_beta": "notes.txt, line 2",
+        "main_grep_one": "todo.txt, line 1",
+        "topic_grep_one": "No match"
+    }
+}

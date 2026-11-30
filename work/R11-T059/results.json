@@ -1,0 +1,22 @@
+{
+    "expected": {
+        "branch": "main",
+        "author": "Course Student",
+        "email": "student@example.invalid",
+        "command": "git push origin HEAD"
+    },
+    "actual": {
+        "branch": "main",
+        "head": "2912f9153d9236fce242a731967ee6b51de2081f",
+        "commit_b": "0a063cfc4c97c3737c157e6593d9091e697b5aad",
+        "commit_c": "2912f9153d9236fce242a731967ee6b51de2081f",
+        "author": "Course Student",
+        "email": "student@example.invalid",
+        "origin": "file:///var/folders/gz/045952p17msd2f3p0gkvw1qm0000gn/T/tmpvzyiq47c/remote.git",
+        "staged_changes": false,
+        "working_tree_clean": true,
+        "remote_main": "2912f9153d9236fce242a731967ee6b51de2081f",
+        "topic_pushed": false,
+        "result": "PASS"
+    }
+}
